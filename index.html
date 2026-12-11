@@ -355,6 +355,81 @@
     .timer-track { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
     .timer-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); transition: width 0.25s linear; }
 
+    /* POST-SOLD 20s CELEBRATION & UNSOLD 4s BREATHER CARD */
+    .cooldown-stage {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.2), rgba(7, 13, 31, 0.96) 72%);
+      border: 2px solid var(--emerald);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.22);
+    }
+    .cooldown-stage.unsold-mode {
+      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.2), rgba(7, 13, 31, 0.96) 72%);
+      border-color: var(--amber);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.18);
+    }
+    .cooldown-banner {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: var(--emerald);
+      color: #052e16;
+      margin-bottom: 12px;
+    }
+    .cooldown-stage.unsold-mode .cooldown-banner {
+      background: var(--amber);
+      color: #451a03;
+    }
+    .cooldown-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    @media (max-width: 520px) {
+      .cooldown-details { grid-template-columns: 1fr; }
+    }
+    .cooldown-stat {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .cooldown-stat small {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .cooldown-stat strong {
+      font-size: 1rem;
+      color: #fff;
+    }
+    .cooldown-timer-big {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .cooldown-bar-track {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .cooldown-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #facc15);
+      transition: width 0.25s linear;
+    }
+
     .bid-display-box {
       background: #070d1f;
       border: 1px solid var(--border-light);
@@ -733,6 +808,44 @@
         <!-- LEFT COLUMN: PLAYER STAGE + CHAT -->
         <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="card card-gold">
+            <!-- COOLDOWN INTERMISSION STAGE (20s SOLD / 4s UNSOLD) -->
+            <div id="cooldownStageBox" class="cooldown-stage hidden">
+              <div id="cdBanner" class="cooldown-banner">🔨 SOLD!</div>
+              <div id="cdPortrait" class="portrait-wrap" style="margin:0 auto 10px;"></div>
+              <h2 id="cdPlayerName" class="player-name" style="margin-bottom:4px;">Player Name</h2>
+              <div id="cdPlayerMeta" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;"></div>
+
+              <div id="cdSoldDetails" class="cooldown-details">
+                <div class="cooldown-stat">
+                  <small>Bought By</small>
+                  <strong id="cdBuyerName" style="color:var(--gold);">-</strong>
+                </div>
+                <div class="cooldown-stat">
+                  <small>Winning Price</small>
+                  <strong id="cdSoldPrice" style="color:#4ade80;">-</strong>
+                </div>
+                <div class="cooldown-stat">
+                  <small>Remaining Purse</small>
+                  <strong id="cdBuyerPurse" style="color:#38bdf8;">-</strong>
+                </div>
+              </div>
+
+              <div style="margin-top:12px;">
+                <div id="cdTimerText" class="cooldown-timer-big">Next player coming up in 20s...</div>
+                <div class="cooldown-bar-track">
+                  <div id="cdBarFill" class="cooldown-bar-fill" style="width:100%;"></div>
+                </div>
+                <p style="font-size:0.76rem; color:var(--text-muted);">
+                  Bidding paused — chat with friends &amp; check squads before the next lot!
+                </p>
+                <div id="cdSkipWrap" class="hidden" style="margin-top:10px;">
+                  <button type="button" id="skipCooldownBtn" class="btn-slate btn-sm">Skip Wait → Next Player</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ACTIVE LOT STAGE -->
+            <div id="activeLotStageBox">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:10px;">
               <span id="stageLotNo" class="meta-pill" style="color:var(--gold);">Player #1</span>
               <span id="stageCategory" class="phase-badge phase-results">Marquee</span>
@@ -800,6 +913,7 @@
                 </button>
               </div>
               <div id="selfPurseInfo" style="font-size:0.78rem; color:var(--text-muted); text-align:center;"></div>
+            </div>
             </div>
 
             <!-- HOST CONTROLS -->
@@ -1231,6 +1345,8 @@
       const NS = "ipl_pro_friends_v3";
       const ROOM_TTL = 12 * 60 * 60 * 1000;
       const AI_TIMER_SECONDS = 12;
+      const SOLD_BREAK_SECONDS = 20;
+      const UNSOLD_BREAK_SECONDS = 4;
 
       const ALLOWED_NATIONS = {
         IND: { name: "India", flag: "🇮🇳", isOverseas: false, c1: "#1d4ed8", c2: "#0ea5e9" },
@@ -1804,7 +1920,7 @@
       }
 
       function hostPlaceBid(pid) {
-        if (!roomState || (roomState.phase !== "auction" && roomState.phase !== "unsold_round") || !roomState.currentPlayer) return;
+        if (!roomState || roomState.cooldown || (roomState.phase !== "auction" && roomState.phase !== "unsold_round") || !roomState.currentPlayer) return;
         const bidder = roomState.participants.find((p) => p.id === pid);
         if (!bidder || bidder.leftCurrentLot) return;
 
@@ -1822,7 +1938,7 @@
       }
 
       function hostLeaveLot(pid) {
-        if (!roomState || (roomState.phase !== "auction" && roomState.phase !== "unsold_round") || !roomState.currentPlayer) return;
+        if (!roomState || roomState.cooldown || (roomState.phase !== "auction" && roomState.phase !== "unsold_round") || !roomState.currentPlayer) return;
         const p = roomState.participants.find((x) => x.id === pid);
         if (!p || p.leftCurrentLot || roomState.highestBidderId === pid) return;
 
@@ -1855,35 +1971,76 @@
       }
 
       function hostMarkSold() {
-        if (myRole !== "host" || !roomState || !roomState.highestBidderId || !roomState.currentPlayer) return;
+        if (myRole !== "host" || !roomState || roomState.cooldown || !roomState.highestBidderId || !roomState.currentPlayer) return;
         const pl = roomState.currentPlayer;
         const price = roomState.currentBid;
         const winId = roomState.highestBidderId;
         const winName = roomState.highestBidderName;
+        let updatedPurse = 0;
 
         roomState.participants = roomState.participants.map((p) => {
           if (p.id !== winId) return p;
+          updatedPurse = p.remainingBudget - price;
           return {
             ...p,
-            remainingBudget: p.remainingBudget - price,
+            remainingBudget: updatedPurse,
             spent: p.spent + price,
             squad: [...p.squad, { ...pl, boughtPrice: price }]
           };
         });
 
-        addChatMessage("AI Auctioneer", `🔨 SOLD! ${pl.name} goes to ${winName} for ${formatMoney(price)} (Purse Debited).`, true);
-        advanceLot(`🔨 SOLD! ${pl.name} → ${winName} (${formatMoney(price)})`);
+        addChatMessage("AI Auctioneer", `🔨 SOLD! ${pl.name} goes to ${winName} for ${formatMoney(price)} (Purse Debited). Next player in ${SOLD_BREAK_SECONDS}s!`, true);
+
+        // Start synchronized 20-second SOLD celebration & cooldown break
+        roomState.currentBid = 0;
+        roomState.highestBidderId = null;
+        roomState.highestBidderName = null;
+        roomState.bidHistory = [];
+        roomState.timerEndsAt = null;
+        roomState.cooldown = {
+          type: "SOLD",
+          durationSec: SOLD_BREAK_SECONDS,
+          endsAt: Date.now() + SOLD_BREAK_SECONDS * 1000,
+          player: { ...pl },
+          buyerName: winName,
+          price,
+          buyerRemainingPurse: updatedPurse,
+          prevMsg: `🔨 SOLD! ${pl.name} → ${winName} (${formatMoney(price)})`
+        };
+        publishRoomState();
       }
 
       function hostMarkUnsold() {
-        if (myRole !== "host" || !roomState || roomState.highestBidderId || !roomState.currentPlayer) return;
+        if (myRole !== "host" || !roomState || roomState.cooldown || roomState.highestBidderId || !roomState.currentPlayer) return;
         const pl = roomState.currentPlayer;
         if (roomState.phase === "auction") roomState.unsoldList.push(pl);
         addChatMessage("AI Auctioneer", `❌ UNSOLD: ${pl.name} (${formatMoney(pl.basePrice)}).`, true);
-        advanceLot(`❌ UNSOLD: ${pl.name}. Next player coming up!`);
+
+        // Start crisp 4-second UNSOLD breather before next player
+        roomState.currentBid = 0;
+        roomState.highestBidderId = null;
+        roomState.highestBidderName = null;
+        roomState.bidHistory = [];
+        roomState.timerEndsAt = null;
+        roomState.cooldown = {
+          type: "UNSOLD",
+          durationSec: UNSOLD_BREAK_SECONDS,
+          endsAt: Date.now() + UNSOLD_BREAK_SECONDS * 1000,
+          player: { ...pl },
+          prevMsg: `❌ UNSOLD: ${pl.name}. Next player coming up!`
+        };
+        publishRoomState();
+      }
+
+      function finishCooldownAndAdvance() {
+        if (myRole !== "host" || !roomState || !roomState.cooldown) return;
+        const prevMsg = roomState.cooldown.prevMsg || "Next player!";
+        roomState.cooldown = null;
+        advanceLot(prevMsg);
       }
 
       function advanceLot(prevMsg) {
+        roomState.cooldown = null;
         roomState.currentBid = 0;
         roomState.highestBidderId = null;
         roomState.highestBidderName = null;
@@ -1915,6 +2072,7 @@
 
       function hostEndAuction() {
         if (myRole !== "host" || !roomState) return;
+        roomState.cooldown = null;
         if (roomState.phase === "auction") {
           if (roomState.unsoldList.length > 0) {
             roomState.phase = "unsold_round";
@@ -1922,32 +2080,20 @@
             roomState.currentPlayer = roomState.unsoldList[0];
             roomState.currentBid = 0;
             roomState.highestBidderId = null;
-            roomState.highestBidderName = null;
-            roomState.bidHistory = [];
-            roomState.participants.forEach((p) => { p.leftCurrentLot = false; });
-            roomState.commentary = `🔄 Unsold Players Round Started! (${roomState.unsoldList.length} players)`;
-            addChatMessage("AI Auctioneer", `Main auction ended! Starting Unsold Round (${roomState.unsoldList.length} players).`, true);
-            resetLotTimer();
-            publishRoomState();
-          } else {
-            roomState.phase = "playing11";
-            roomState.currentPlayer = null;
-            roomState.timerEndsAt = null;
-            publishRoomState();
-          }
-        } else if (roomState.phase === "unsold_round") {
-          roomState.phase = "playing11";
-          roomState.currentPlayer = null;
-          roomState.timerEndsAt = null;
-          publishRoomState();
-        }
-      }
-
-      // AI TIMER TICK (RUNS EVERY 350ms ON HOST)
+      // AI TIMER TICK (RUNS EVERY 350ms ON HOST & ALL CLIENTS FOR SMOOTH COUNTDOWN)
       function startAiTimerLoop() {
         if (aiTickInterval) clearInterval(aiTickInterval);
         aiTickInterval = setInterval(() => {
           if (!roomState || (roomState.phase !== "auction" && roomState.phase !== "unsold_round")) return;
+
+          if (roomState.cooldown) {
+            updateCooldownTimerUI();
+            if (myRole === "host" && Date.now() >= roomState.cooldown.endsAt) {
+              finishCooldownAndAdvance();
+            }
+            return;
+          }
+
           updateTimerUI();
 
           if (myRole === "host" && isAiAutoActive() && roomState.timerEndsAt) {
@@ -1958,7 +2104,19 @@
               else hostMarkUnsold();
             }
           }
-        }, 350);
+        }, 250);
+      }
+
+      function updateCooldownTimerUI() {
+        if (!roomState || !roomState.cooldown) return;
+        const cd = roomState.cooldown;
+        const remMs = Math.max(0, cd.endsAt - Date.now());
+        const remSec = Math.ceil(remMs / 1000);
+        const pct = Math.min(100, Math.max(0, (remMs / (cd.durationSec * 1000)) * 100));
+        const txtEl = document.getElementById("cdTimerText");
+        const barEl = document.getElementById("cdBarFill");
+        if (txtEl) txtEl.textContent = remSec > 0 ? `Next player coming up in ${remSec}s...` : "Drawing next player...";
+        if (barEl) barEl.style.width = pct + "%";
       }
 
       function updateTimerUI() {
@@ -2196,6 +2354,7 @@
           unsoldList: [],
           unsoldIndex: 0,
           timerEndsAt: null,
+          cooldown: null,
           commentary: "",
           chat: [{ id: "M0", sender: "System", text: `Room ${code} created! Share invite code with friends.`, isSystem: true, ts: Date.now() }],
           aiVerdict: "",
@@ -2431,8 +2590,38 @@
 
         const pl = roomState.currentPlayer;
         const nextBid = getNextBid(roomState);
+        const cd = roomState.cooldown;
 
-        if (pl) {
+        const cdBox = document.getElementById("cooldownStageBox");
+        const activeBox = document.getElementById("activeLotStageBox");
+
+        if (cd && cd.player) {
+          cdBox.classList.remove("hidden");
+          activeBox.classList.add("hidden");
+          const isSoldCd = cd.type === "SOLD";
+          cdBox.classList.toggle("unsold-mode", !isSoldCd);
+          document.getElementById("cdBanner").textContent = isSoldCd ? "🔨 SOLD!" : "❌ UNSOLD — MOVING TO UNSOLD POOL";
+          document.getElementById("cdPortrait").innerHTML = generatePlayerPortraitSVG(cd.player);
+          document.getElementById("cdPlayerName").textContent = cd.player.name;
+          document.getElementById("cdPlayerMeta").textContent = `${cd.player.flag} ${cd.player.country} • ${cd.player.role} • ${cd.player.category}`;
+
+          const soldDetails = document.getElementById("cdSoldDetails");
+          soldDetails.classList.toggle("hidden", !isSoldCd);
+          if (isSoldCd) {
+            document.getElementById("cdBuyerName").textContent = cd.buyerName || "-";
+            document.getElementById("cdSoldPrice").textContent = formatMoney(cd.price || 0);
+            document.getElementById("cdBuyerPurse").textContent = formatMoney(cd.buyerRemainingPurse || 0);
+          }
+
+          // Optional Skip Wait button ONLY in Dedicated Host mode
+          document.getElementById("cdSkipWrap").classList.toggle("hidden", !(isHost && roomState.mode === "dedicated"));
+          updateCooldownTimerUI();
+        } else {
+          cdBox.classList.add("hidden");
+          activeBox.classList.remove("hidden");
+        }
+
+        if (pl && !cd) {
           document.getElementById("stageLotNo").textContent = isUnsold
             ? `Unsold ${roomState.unsoldIndex + 1} / ${roomState.unsoldList.length}`
             : `Player #${roomState.playerNumber} (Unlimited)`;
@@ -2506,9 +2695,9 @@
           aiBtn.classList.toggle("hidden", !isDedicated);
           if (isDedicated) {
             aiBtn.textContent = `AI Auto-Timer: ${roomState.aiAutoAssist ? "ON" : "OFF"}`;
-            document.getElementById("soldBtn").disabled = !roomState.highestBidderId;
-            document.getElementById("unsoldBtn").disabled = !!roomState.highestBidderId;
-            document.getElementById("undoBidBtn").disabled = (roomState.bidHistory || []).length === 0;
+            document.getElementById("soldBtn").disabled = !!cd || !roomState.highestBidderId;
+            document.getElementById("unsoldBtn").disabled = !!cd || !!roomState.highestBidderId;
+            document.getElementById("undoBidBtn").disabled = !!cd || (roomState.bidHistory || []).length === 0;
             document.querySelectorAll(".step-btn").forEach((b) => b.classList.toggle("active", b.dataset.step === String(roomState.bidStep)));
           }
         } else {
@@ -2910,6 +3099,11 @@
       });
 
       // Host Auction Controls
+      document.getElementById("skipCooldownBtn").addEventListener("click", () => {
+        if (myRole === "host" && roomState && roomState.mode === "dedicated" && roomState.cooldown) {
+          finishCooldownAndAdvance();
+        }
+      });
       document.getElementById("soldBtn").addEventListener("click", hostMarkSold);
       document.getElementById("unsoldBtn").addEventListener("click", hostMarkUnsold);
       document.getElementById("undoBidBtn").addEventListener("click", () => {
