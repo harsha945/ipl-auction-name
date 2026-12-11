@@ -15,7 +15,6 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --gold: #facc15;
-      --gold-2: #eab308;
       --emerald: #22c55e;
       --emerald-soft: rgba(34, 197, 94, 0.16);
       --crimson: #ef4444;
@@ -285,7 +284,7 @@
     .mode-option strong { font-size: 0.83rem; color: var(--gold); }
     .mode-option span { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
 
-    /* INVITE BAR (FOR EVERYONE) */
+    /* INVITE BAR */
     .invite-bar {
       display: flex;
       flex-wrap: wrap;
@@ -299,7 +298,7 @@
       margin-bottom: 14px;
     }
 
-    /* AUCTION LAYOUT (3-COLUMN ON DESKTOP, STACKED ON MOBILE) */
+    /* AUCTION LAYOUT */
     .auction-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.95fr;
@@ -355,14 +354,14 @@
     .timer-track { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
     .timer-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); transition: width 0.25s linear; }
 
-    /* POST-SOLD 20s CELEBRATION & UNSOLD 4s BREATHER CARD */
+    /* POST-SOLD 20s CELEBRATION & UNSOLD 4s BREATHER */
     .cooldown-stage {
       text-align: center;
       padding: 18px 14px;
       border-radius: 14px;
-      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.2), rgba(7, 13, 31, 0.96) 72%);
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.22), rgba(7, 13, 31, 0.96) 72%);
       border: 2px solid var(--emerald);
-      box-shadow: 0 0 32px rgba(34, 197, 94, 0.22);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.24);
     }
     .cooldown-stage.unsold-mode {
       background: radial-gradient(circle at top, rgba(245, 158, 11, 0.2), rgba(7, 13, 31, 0.96) 72%);
@@ -391,44 +390,18 @@
       gap: 8px;
       margin: 14px 0;
     }
-    @media (max-width: 520px) {
-      .cooldown-details { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 520px) { .cooldown-details { grid-template-columns: 1fr; } }
     .cooldown-stat {
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border-light);
       border-radius: 10px;
       padding: 9px 10px;
     }
-    .cooldown-stat small {
-      display: block;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-    .cooldown-stat strong {
-      font-size: 1rem;
-      color: #fff;
-    }
-    .cooldown-timer-big {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .cooldown-bar-track {
-      height: 10px;
-      background: #1e293b;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-    .cooldown-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #22c55e, #facc15);
-      transition: width 0.25s linear;
-    }
+    .cooldown-stat small { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .cooldown-stat strong { font-size: 1rem; color: #fff; }
+    .cooldown-timer-big { font-size: 1.05rem; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .cooldown-bar-track { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .cooldown-bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #facc15); transition: width 0.25s linear; }
 
     .bid-display-box {
       background: #070d1f;
@@ -459,7 +432,6 @@
     }
     .chat-msg { padding: 6px 9px; border-radius: 8px; background: #131f3a; border: 1px solid rgba(51, 65, 85, 0.5); }
     .chat-msg.sys { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); color: #fde68a; font-weight: 600; font-size: 0.77rem; }
-    .chat-msg.me { background: rgba(34, 197, 94, 0.13); border-color: rgba(34, 197, 94, 0.35); }
     .chat-sender { font-weight: 800; color: var(--gold); margin-right: 5px; }
     .quick-chat-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
     .quick-chip {
@@ -592,14 +564,14 @@
         <div class="brand-logo">IPL</div>
         <div>
           <div class="brand-title">IPL Pro Live Auction</div>
-          <div class="brand-sub">Fair AI Auctioneer • Leave It • Live Chat • Daily &amp; Weekly Leaderboards</div>
+          <div class="brand-sub">0ms Room Creation • HTTPS Port-443 + MQTT Live Sync • Playing 11 AI Ratings</div>
         </div>
       </div>
 
       <div class="header-right">
-        <button type="button" id="mqttStatusPill" class="status-pill syncing" title="MQTT Live Sync Status">
+        <button type="button" id="syncStatusPill" class="status-pill syncing" title="Tap to refresh live sync">
           <span class="status-dot"></span>
-          <span id="mqttStatusText">Syncing...</span>
+          <span id="syncStatusText">Connecting...</span>
         </button>
 
         <div id="headerRoomGroup" class="hidden" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
@@ -615,7 +587,7 @@
   <main class="container">
 
     <!-- =================================================================== -->
-    <!-- 1. HOME SCREEN (0ms INSTANT LOAD)                                   -->
+    <!-- 1. HOME SCREEN (0ms INSTANT LOAD, NEVER BLOCKED BY NETWORK)         -->
     <!-- =================================================================== -->
     <section id="homeView">
       <!-- RESUME LAST SESSION -->
@@ -631,11 +603,14 @@
       <div class="card" style="margin-bottom:16px;">
         <div class="section-title">
           <span>Live Active Friend Rooms</span>
-          <span id="activeRoomCount" class="meta-pill">0 Active</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" id="refreshRoomsBtn" class="btn-slate btn-sm">Refresh</button>
+            <span id="activeRoomCount" class="meta-pill">0 Active</span>
+          </div>
         </div>
         <div id="activeRoomsGrid" class="rooms-grid"></div>
         <div id="noRoomsEmpty" style="text-align:center; padding:18px 8px; color:var(--text-muted); font-size:0.86rem;">
-          No active rooms yet. Create a room below — it will appear here automatically for all friends!
+          No active rooms yet. Create a room below — it opens in 0ms and appears automatically for all friends!
         </div>
       </div>
 
@@ -651,11 +626,11 @@
           <div class="form-grid">
             <div class="field">
               <label for="hostNameInput">Host / Auctioneer Name *</label>
-              <input type="text" id="hostNameInput" placeholder="e.g., Ravi" />
+              <input type="text" id="hostNameInput" placeholder="e.g., Harsha" />
             </div>
             <div class="field">
               <label for="roomTitleInput">Room Name (Optional)</label>
-              <input type="text" id="roomTitleInput" placeholder="e.g., Weekend IPL Mega Auction" />
+              <input type="text" id="roomTitleInput" placeholder="e.g., IPL Mega Auction" />
             </div>
             <div class="field">
               <label for="budgetInput">Common Budget (₹ Crores) *</label>
@@ -663,7 +638,7 @@
             </div>
             <div class="field">
               <label for="hostPinInput">4-Digit Host PIN (For Rejoin)</label>
-              <input type="text" id="hostPinInput" maxlength="4" placeholder="1234" />
+              <input type="text" id="hostPinInput" maxlength="4" placeholder="1357" />
             </div>
           </div>
 
@@ -684,7 +659,7 @@
 
           <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <button type="button" id="createRoomBtn" class="btn-gold" style="flex:1; min-width:190px; padding:12px;">
-              Create Room &amp; Open Lobby
+              Create Auction Room
             </button>
             <button type="button" id="resetSeenBtn" class="btn-slate btn-sm">
               Reset Seen (<span id="seenCountSpan">0</span>)
@@ -710,7 +685,7 @@
             Join / Rejoin Room
           </button>
           <p style="font-size:0.75rem; color:var(--text-muted); margin-top:10px;">
-            Already joined earlier? Click <strong>Play / Join</strong> on the room card above to tap your name and resume with your exact balance &amp; squad.
+            Already joined earlier? Tap your existing name in the room modal to reclaim your exact balance &amp; squad.
           </p>
         </div>
       </div>
@@ -836,7 +811,7 @@
                   <div id="cdBarFill" class="cooldown-bar-fill" style="width:100%;"></div>
                 </div>
                 <p style="font-size:0.76rem; color:var(--text-muted);">
-                  Bidding paused — chat with friends &amp; check squads before the next lot!
+                  Bidding paused — celebrate, chat with friends &amp; check squads before the next lot!
                 </p>
                 <div id="cdSkipWrap" class="hidden" style="margin-top:10px;">
                   <button type="button" id="skipCooldownBtn" class="btn-slate btn-sm">Skip Wait → Next Player</button>
@@ -846,74 +821,83 @@
 
             <!-- ACTIVE LOT STAGE -->
             <div id="activeLotStageBox">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:10px;">
-              <span id="stageLotNo" class="meta-pill" style="color:var(--gold);">Player #1</span>
-              <span id="stageCategory" class="phase-badge phase-results">Marquee</span>
-              <span id="stageBasePrice" class="meta-pill" style="color:#86efac;">Base: ₹2 Cr</span>
-            </div>
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:10px;">
+                <span id="stageLotNo" class="meta-pill" style="color:var(--gold);">Player #1</span>
+                <span id="stageCategory" class="phase-badge phase-results">Marquee</span>
+                <span id="stageBasePrice" class="meta-pill" style="color:#86efac;">Base: ₹2 Cr</span>
+              </div>
 
-            <!-- PORTRAIT + DETAILS -->
-            <div class="stage-top">
-              <div id="stagePortrait" class="portrait-wrap"></div>
-              <div style="width:100%;">
-                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:4px;">
-                  <span id="stageCountryFlag" class="meta-pill">🇮🇳 India</span>
-                  <span id="stageRole" class="phase-badge phase-lobby">Batsman</span>
+              <!-- PORTRAIT + DETAILS -->
+              <div class="stage-top">
+                <div id="stagePortrait" class="portrait-wrap"></div>
+                <div style="width:100%;">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:4px;">
+                    <span id="stageCountryFlag" class="meta-pill">🇮🇳 India</span>
+                    <span id="stageRole" class="phase-badge phase-lobby">Batsman</span>
+                  </div>
+                  <h2 id="stagePlayerName" class="player-name">Virat Kohli</h2>
+                  <div id="stageSpecialty" style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Top-Order Anchor</div>
+
+                  <!-- SKILL BARS -->
+                  <div class="skill-bars">
+                    <div class="skill-item">
+                      <div class="skill-head"><span>BAT</span><span id="statBatVal">96</span></div>
+                      <div class="skill-track"><div id="statBatBar" class="skill-fill" style="width:96%; background:#38bdf8;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                      <div class="skill-head"><span>BOWL</span><span id="statBowlVal">45</span></div>
+                      <div class="skill-track"><div id="statBowlBar" class="skill-fill" style="width:45%; background:#c084fc;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                      <div class="skill-head"><span>IMPACT</span><span id="statImpVal">97</span></div>
+                      <div class="skill-track"><div id="statImpBar" class="skill-fill" style="width:97%; background:#facc15;"></div></div>
+                    </div>
+                  </div>
                 </div>
-                <h2 id="stagePlayerName" class="player-name">Virat Kohli</h2>
-                <div id="stageSpecialty" style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">Top-Order Anchor</div>
+              </div>
 
-                <!-- SKILL BARS -->
-                <div class="skill-bars">
-                  <div class="skill-item">
-                    <div class="skill-head"><span>BAT</span><span id="statBatVal">96</span></div>
-                    <div class="skill-track"><div id="statBatBar" class="skill-fill" style="width:96%; background:#38bdf8;"></div></div>
-                  </div>
-                  <div class="skill-item">
-                    <div class="skill-head"><span>BOWL</span><span id="statBowlVal">45</span></div>
-                    <div class="skill-track"><div id="statBowlBar" class="skill-fill" style="width:45%; background:#c084fc;"></div></div>
-                  </div>
-                  <div class="skill-item">
-                    <div class="skill-head"><span>IMPACT</span><span id="statImpVal">97</span></div>
-                    <div class="skill-track"><div id="statImpBar" class="skill-fill" style="width:97%; background:#facc15;"></div></div>
-                  </div>
+              <!-- AI COMMENTARY BANNER -->
+              <div id="aiCommentaryBox" class="commentary-box">
+                Welcome to the Live IPL Auction! Place your opening bid.
+              </div>
+
+              <!-- AI COUNTDOWN TIMER -->
+              <div id="aiTimerWrap" class="timer-wrap hidden">
+                <div class="timer-head">
+                  <span id="aiTimerLabel">AI Auctioneer Timer</span>
+                  <span id="aiTimerSec">12s</span>
                 </div>
+                <div class="timer-track"><div id="aiTimerFill" class="timer-fill" style="width:100%;"></div></div>
               </div>
-            </div>
 
-            <!-- AI COMMENTARY BANNER -->
-            <div id="aiCommentaryBox" class="commentary-box">
-              Welcome to the Live IPL Auction! Place your opening bid.
-            </div>
-
-            <!-- AI COUNTDOWN TIMER -->
-            <div id="aiTimerWrap" class="timer-wrap hidden">
-              <div class="timer-head">
-                <span id="aiTimerLabel">AI Auctioneer Timer</span>
-                <span id="aiTimerSec">12s</span>
+              <!-- CURRENT BID DISPLAY -->
+              <div class="bid-display-box">
+                <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); font-weight:800;">
+                  Current Highest Bid
+                </div>
+                <div id="stageCurrentBid" class="bid-value">No Bids Yet</div>
+                <div id="stageHighestBidder" class="bidder-sub">Opening bid at Base Price</div>
               </div>
-              <div class="timer-track"><div id="aiTimerFill" class="timer-fill" style="width:100%;"></div></div>
-            </div>
 
-            <!-- CURRENT BID DISPLAY -->
-            <div class="bid-display-box">
-              <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); font-weight:800;">
-                Current Highest Bid
+              <!-- BID INCREMENT STEP BAR FOR EVERYONE -->
+              <div id="playerStepBar" class="step-bar">
+                <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">Bid Step:</span>
+                <button type="button" data-step="auto" class="step-btn active">Auto</button>
+                <button type="button" data-step="25" class="step-btn">+₹25 L</button>
+                <button type="button" data-step="50" class="step-btn">+₹50 L</button>
+                <button type="button" data-step="100" class="step-btn">+₹1 Cr</button>
               </div>
-              <div id="stageCurrentBid" class="bid-value">No Bids Yet</div>
-              <div id="stageHighestBidder" class="bidder-sub">Opening bid at Base Price</div>
-            </div>
 
-            <!-- PARTICIPANT BID + LEAVE IT CONTROLS -->
-            <div id="selfBidSection" class="hidden">
-              <div class="bid-action-pair">
-                <button type="button" id="selfBidBtn" class="btn-gold btn-lg">BID ₹2 Cr</button>
-                <button type="button" id="selfLeaveLotBtn" class="btn-red-soft" style="padding:13px 14px; font-size:0.9rem;">
-                  Leave It / Not Interested
-                </button>
+              <!-- PARTICIPANT BID + LEAVE IT CONTROLS -->
+              <div id="selfBidSection" class="hidden">
+                <div class="bid-action-pair">
+                  <button type="button" id="selfBidBtn" class="btn-gold btn-lg">BID ₹2 Cr</button>
+                  <button type="button" id="selfLeaveLotBtn" class="btn-red-soft" style="padding:13px 14px; font-size:0.9rem;">
+                    Leave It (Not Interested)
+                  </button>
+                </div>
+                <div id="selfPurseInfo" style="font-size:0.78rem; color:var(--text-muted); text-align:center;"></div>
               </div>
-              <div id="selfPurseInfo" style="font-size:0.78rem; color:var(--text-muted); text-align:center;"></div>
-            </div>
             </div>
 
             <!-- HOST CONTROLS -->
@@ -922,19 +906,12 @@
                 <span id="hostCtrlHeading">Auctioneer Controls</span>
                 <div style="display:flex; gap:6px; align-items:center;">
                   <button type="button" id="toggleAiAssistBtn" class="btn-slate btn-sm hidden">AI Auto-Timer: OFF</button>
-                  <button type="button" id="endAuctionBtn" class="btn-red btn-sm">End Main Auction</button>
+                  <button type="button" id="endAuctionBtn" class="btn-red btn-sm">End Auction</button>
                 </div>
               </div>
 
-              <!-- MANUAL CONTROLS (ONLY IN DEDICATED AUCTIONEER MODE) -->
+              <!-- MANUAL CONTROLS (DEDICATED AUCTIONEER MODE) -->
               <div id="dedicatedHostControls" class="hidden">
-                <div class="step-bar">
-                  <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">Step:</span>
-                  <button type="button" data-step="auto" class="step-btn active">Auto</button>
-                  <button type="button" data-step="25" class="step-btn">+25L</button>
-                  <button type="button" data-step="50" class="step-btn">+50L</button>
-                  <button type="button" data-step="100" class="step-btn">+1Cr</button>
-                </div>
                 <div class="controls-grid">
                   <button type="button" id="soldBtn" class="btn-green" disabled>SOLD (Debit)</button>
                   <button type="button" id="unsoldBtn" class="btn-gold">UNSOLD</button>
@@ -987,7 +964,7 @@
         <span class="phase-badge phase-playing11">Final Team Selection</span>
         <h2 style="font-size:1.6rem; font-weight:900; margin-top:6px;">Build Your Best Playing 11</h2>
         <p style="font-size:0.83rem; color:var(--text-muted); margin-top:4px;">
-          Pick up to 11 players, choose Captain (C) &amp; Vice-Captain (VC), and keep Overseas ≤ 4 for maximum AI Rating!
+          Pick up to 11 players, choose Captain (C 2x) &amp; Vice-Captain (VC 1.5x), and keep Overseas ≤ 4 for maximum AI Rating!
         </p>
       </div>
 
@@ -1041,7 +1018,6 @@
 
       <div id="resultsRankingsWrap"></div>
 
-      <!-- DAILY & WEEKLY LEADERBOARDS ON RESULTS SCREEN TOO -->
       <div class="card" style="margin-top:18px;">
         <div class="section-title"><span>Updated Daily &amp; 7-Day Weekly Leaderboards</span></div>
         <div class="tab-bar">
@@ -1067,7 +1043,7 @@
 
       <div class="tab-bar" style="margin:12px 0;">
         <button type="button" id="mTabPlayer" class="tab-btn active">Play / Rejoin</button>
-        <button type="button" id="mTabHost" class="tab-btn">Rejoin as Auctioneer</button>
+        <button type="button" id="mTabHost" class="tab-btn">Rejoin as Host</button>
       </div>
 
       <div id="modalPlayerPane">
@@ -1093,7 +1069,7 @@
         <p id="modalHostHint" style="font-size:0.81rem; color:var(--text-muted); margin-bottom:10px;"></p>
         <div id="modalHostQuickWrap" class="hidden" style="margin-bottom:10px;">
           <button type="button" id="modalHostQuickBtn" class="btn-gold" style="width:100%; padding:11px;">
-            1-Click Rejoin as Auctioneer
+            1-Click Rejoin as Host
           </button>
         </div>
         <div class="field" style="margin-bottom:10px;">
@@ -1101,7 +1077,7 @@
           <input type="text" id="modalHostVerifyInput" placeholder="Enter Host Name or PIN" />
         </div>
         <button type="button" id="modalHostVerifyBtn" class="btn-gold" style="width:100%; padding:11px;">
-          Reclaim Auctioneer Control
+          Reclaim Host Control
         </button>
       </div>
     </div>
@@ -1126,7 +1102,7 @@
       "use strict";
 
       // =====================================================================
-      // 1. PURE-JS ZERO-DEPENDENCY MQTT 3.1.1 OVER WEBSOCKET
+      // 1. PURE-JS ZERO-DEPENDENCY MQTT 3.1.1 OVER WEBSOCKETS (LAYER 2)
       // =====================================================================
       const textEncoder = new TextEncoder();
       const textDecoder = new TextDecoder();
@@ -1172,155 +1148,147 @@
         return out;
       }
 
-      class PureMqttClient {
-        constructor(brokers, onStatus, onMessage) {
+      class ParallelMqttPool {
+        constructor(brokers, onStatusChange, onPayload) {
           this.brokers = brokers;
-          this.onStatus = onStatus;
-          this.onMessage = onMessage;
-          this.ws = null;
-          this.connected = false;
-          this.idx = 0;
-          this.pid = 1;
+          this.onStatusChange = onStatusChange;
+          this.onPayload = onPayload;
+          this.sockets = new Map();
           this.subs = new Set();
-          this.buf = new Uint8Array(0);
-          this.pingTimer = null;
-          this.connTimer = null;
-          this.reconnTimer = null;
-          this.backoff = 1500;
+          this.pid = 1;
         }
 
         start() {
-          this.idx = 0;
-          this.backoff = 1500;
-          this._connect();
+          this.brokers.forEach((url) => this._connectBroker(url));
         }
 
         retryNow() {
-          clearTimeout(this.reconnTimer);
-          this.idx = 0;
-          this.backoff = 1500;
-          this._connect();
+          this.brokers.forEach((url) => {
+            const st = this.sockets.get(url);
+            if (!st || !st.connected) this._connectBroker(url);
+          });
         }
 
-        _connect() {
-          this._teardown();
-          const url = this.brokers[this.idx];
-          this.onStatus("syncing", "Syncing...");
-          let timedOut = false;
-          this.connTimer = setTimeout(() => { timedOut = true; this._fail(); }, 4000);
+        isAnyConnected() {
+          for (const st of this.sockets.values()) {
+            if (st.connected) return true;
+          }
+          return false;
+        }
+
+        _connectBroker(url) {
+          this._closeBroker(url);
+          const state = { ws: null, connected: false, buf: new Uint8Array(0), pingTimer: null, reconnTimer: null };
+          this.sockets.set(url, state);
 
           try {
             const ws = new WebSocket(url, ["mqtt"]);
             ws.binaryType = "arraybuffer";
-            this.ws = ws;
-            ws.onopen = () => { if (!timedOut) this._sendConnect(); };
+            state.ws = ws;
+
+            ws.onopen = () => {
+              const cid = "ipl_" + Math.random().toString(16).slice(2, 10) + Date.now().toString(36).slice(-4);
+              const vh = concatU8([encodeStr("MQTT"), new Uint8Array([0x04, 0x02, 0x00, 0x1e])]);
+              const pl = encodeStr(cid);
+              const rl = encodeRemLen(vh.length + pl.length);
+              ws.send(concatU8([new Uint8Array([0x10]), new Uint8Array(rl), vh, pl]));
+            };
+
             ws.onmessage = (e) => {
               if (!(e.data instanceof ArrayBuffer)) return;
-              this.buf = concatU8([this.buf, new Uint8Array(e.data)]);
-              this._drain();
+              state.buf = concatU8([state.buf, new Uint8Array(e.data)]);
+              this._drain(url, state);
             };
-            ws.onerror = () => { if (!timedOut) this._fail(); };
+
+            ws.onerror = () => this._scheduleReconnect(url);
             ws.onclose = () => {
-              if (!timedOut && this.connected) {
-                this.connected = false;
-                clearInterval(this.pingTimer);
-                this.onStatus("syncing", "Reconnecting...");
-                this._schedule();
-              } else if (!timedOut && !this.connected) {
-                this._fail();
-              }
+              const wasConn = state.connected;
+              state.connected = false;
+              clearInterval(state.pingTimer);
+              if (wasConn) this.onStatusChange();
+              this._scheduleReconnect(url);
             };
-          } catch (e) { this._fail(); }
+          } catch (e) {
+            this._scheduleReconnect(url);
+          }
         }
 
-        _teardown() {
-          clearTimeout(this.connTimer);
-          clearInterval(this.pingTimer);
-          this.connected = false;
-          this.buf = new Uint8Array(0);
-          if (this.ws) {
+        _closeBroker(url) {
+          const st = this.sockets.get(url);
+          if (!st) return;
+          clearInterval(st.pingTimer);
+          clearTimeout(st.reconnTimer);
+          if (st.ws) {
             try {
-              this.ws.onopen = this.ws.onmessage = this.ws.onerror = this.ws.onclose = null;
-              this.ws.close();
+              st.ws.onopen = st.ws.onmessage = st.ws.onerror = st.ws.onclose = null;
+              st.ws.close();
             } catch (e) {}
-            this.ws = null;
           }
+          this.sockets.delete(url);
         }
 
-        _fail() {
-          this._teardown();
-          if (this.idx + 1 < this.brokers.length) {
-            this.idx++;
-            this._connect();
-          } else {
-            this.onStatus("offline", "Offline — Retry");
-            this._schedule();
-          }
-        }
-
-        _schedule() {
-          clearTimeout(this.reconnTimer);
-          const d = this.backoff;
-          this.backoff = Math.min(12000, Math.round(this.backoff * 1.5));
-          this.reconnTimer = setTimeout(() => { this.idx = 0; this._connect(); }, d);
-        }
-
-        _send(bytes) {
-          if (this.ws && this.ws.readyState === WebSocket.OPEN) this.ws.send(bytes);
-        }
-
-        _sendConnect() {
-          const cid = "iplp_" + Math.random().toString(16).slice(2, 10) + Date.now().toString(36).slice(-4);
-          const vh = concatU8([encodeStr("MQTT"), new Uint8Array([0x04, 0x02, 0x00, 0x1e])]);
-          const pl = encodeStr(cid);
-          const rl = encodeRemLen(vh.length + pl.length);
-          this._send(concatU8([new Uint8Array([0x10]), new Uint8Array(rl), vh, pl]));
+        _scheduleReconnect(url) {
+          const st = this.sockets.get(url);
+          if (!st || st.reconnTimer) return;
+          st.reconnTimer = setTimeout(() => {
+            st.reconnTimer = null;
+            this._connectBroker(url);
+          }, 5000);
         }
 
         subscribe(topic) {
           this.subs.add(topic);
-          if (this.connected) this._sendSub(topic);
+          for (const st of this.sockets.values()) {
+            if (st.connected) this._sendSub(st, topic);
+          }
         }
 
-        _sendSub(topic) {
+        _sendSub(st, topic) {
+          if (!st.ws || st.ws.readyState !== WebSocket.OPEN) return;
           const pid = this.pid++ & 0xffff || 1;
           const vh = new Uint8Array([(pid >> 8) & 0xff, pid & 0xff]);
           const pl = concatU8([encodeStr(topic), new Uint8Array([0x00])]);
           const rl = encodeRemLen(vh.length + pl.length);
-          this._send(concatU8([new Uint8Array([0x82]), new Uint8Array(rl), vh, pl]));
+          st.ws.send(concatU8([new Uint8Array([0x82]), new Uint8Array(rl), vh, pl]));
         }
 
         publish(topic, payloadStr, retain = false) {
-          if (!this.connected) return false;
+          let sent = false;
           const tb = encodeStr(topic);
           const pb = textEncoder.encode(payloadStr);
           const hdr = 0x30 | (retain ? 0x01 : 0x00);
           const rl = encodeRemLen(tb.length + pb.length);
-          this._send(concatU8([new Uint8Array([hdr]), new Uint8Array(rl), tb, pb]));
-          return true;
+          const pkt = concatU8([new Uint8Array([hdr]), new Uint8Array(rl), tb, pb]);
+
+          for (const st of this.sockets.values()) {
+            if (st.connected && st.ws && st.ws.readyState === WebSocket.OPEN) {
+              try { st.ws.send(pkt); sent = true; } catch (e) {}
+            }
+          }
+          return sent;
         }
 
-        _drain() {
-          while (this.buf.length >= 2) {
-            const hdr = this.buf[0];
-            const rem = decodeRemLen(this.buf, 1);
+        _drain(url, st) {
+          while (st.buf.length >= 2) {
+            const hdr = st.buf[0];
+            const rem = decodeRemLen(st.buf, 1);
             if (!rem) return;
             const total = 1 + rem.read + rem.val;
-            if (this.buf.length < total) return;
+            if (st.buf.length < total) return;
             const type = (hdr >> 4) & 0x0f;
-            const body = this.buf.slice(1 + rem.read, total);
-            this.buf = this.buf.slice(total);
+            const body = st.buf.slice(1 + rem.read, total);
+            st.buf = st.buf.slice(total);
 
             if (type === 2) {
               if (body.length >= 2 && body[1] === 0) {
-                clearTimeout(this.connTimer);
-                this.connected = true;
-                this.backoff = 1500;
-                this.onStatus("live", "Live");
-                for (const t of this.subs) this._sendSub(t);
-                clearInterval(this.pingTimer);
-                this.pingTimer = setInterval(() => this._send(new Uint8Array([0xc0, 0x00])), 25000);
-              } else { this._fail(); }
+                st.connected = true;
+                this.onStatusChange();
+                for (const t of this.subs) this._sendSub(st, t);
+                clearInterval(st.pingTimer);
+                st.pingTimer = setInterval(() => {
+                  if (st.ws && st.ws.readyState === WebSocket.OPEN) st.ws.send(new Uint8Array([0xc0, 0x00]));
+                }, 25000);
+              }
             } else if (type === 3) {
               const qos = (hdr >> 1) & 0x03;
               if (body.length < 2) continue;
@@ -1328,21 +1296,131 @@
               const topic = textDecoder.decode(body.slice(2, 2 + tlen));
               const pStart = 2 + tlen + (qos > 0 ? 2 : 0);
               const payloadStr = textDecoder.decode(body.slice(pStart));
-              this.onMessage(topic, payloadStr);
+              this.onPayload(topic, payloadStr);
             }
           }
         }
       }
 
       // =====================================================================
-      // 2. CONSTANTS & 92 REAL IPL/INTL PLAYERS (STRICTLY ZERO PAKISTAN!)
+      // 2. PRIMARY HTTPS PORT-443 NTFY.SH RELAY (LAYER 1 — MOBILE & GH PAGES)
       // =====================================================================
-      const BROKERS = [
+      const NTFY_BASE = "https://ntfy.sh";
+      const NTFY_LOBBY_TOPIC = "ipl_pro_lobby_v3_harsha";
+      const MQTT_BROKERS = [
         "wss://broker.emqx.io:8084/mqtt",
         "wss://broker.hivemq.com:8884/mqtt",
         "wss://test.mosquitto.org:8081/mqtt"
       ];
       const NS = "ipl_pro_friends_v3";
+
+      let ntfyConnected = false;
+      const ntfySources = new Map(); // topic -> EventSource
+      const seenMsgIds = new Set();
+
+      function markMsgSeen(msgId) {
+        if (!msgId) return false;
+        if (seenMsgIds.has(msgId)) return true;
+        seenMsgIds.add(msgId);
+        if (seenMsgIds.size > 1200) {
+          const trim = Array.from(seenMsgIds).slice(-600);
+          seenMsgIds.clear();
+          trim.forEach((x) => seenMsgIds.add(x));
+        }
+        return false;
+      }
+
+      function updateGlobalSyncBadge() {
+        const pill = document.getElementById("syncStatusPill");
+        const txt = document.getElementById("syncStatusText");
+        if (ntfyConnected || mqttPool.isAnyConnected()) {
+          pill.className = "status-pill live";
+          txt.textContent = "🟢 Live Sync Ready";
+        } else {
+          pill.className = "status-pill syncing";
+          txt.textContent = "Connecting...";
+        }
+      }
+
+      function subscribeNtfyTopic(topic, isRoomTopic = false) {
+        if (ntfySources.has(topic)) return;
+        // Poll recent messages first so newly joined devices immediately get retained state
+        pollNtfyHistory(topic);
+
+        try {
+          const es = new EventSource(`${NTFY_BASE}/${topic}/sse`);
+          ntfySources.set(topic, es);
+
+          es.onopen = () => {
+            ntfyConnected = true;
+            updateGlobalSyncBadge();
+          };
+
+          es.onmessage = (ev) => {
+            ntfyConnected = true;
+            updateGlobalSyncBadge();
+            try {
+              const wrapper = JSON.parse(ev.data);
+              if (wrapper && wrapper.event === "message" && wrapper.message) {
+                if (wrapper.id && markMsgSeen("ntfy_" + wrapper.id)) return;
+                processEnvelopeString(wrapper.message);
+              }
+            } catch (e) {}
+          };
+
+          es.onerror = () => {
+            // EventSource automatically reconnects; trigger a quick poll fallback
+            setTimeout(() => pollNtfyHistory(topic), 1500);
+          };
+        } catch (e) {}
+      }
+
+      function unsubscribeNtfyTopic(topic) {
+        const es = ntfySources.get(topic);
+        if (es) {
+          try { es.close(); } catch (e) {}
+          ntfySources.delete(topic);
+        }
+      }
+
+      async function pollNtfyHistory(topic) {
+        try {
+          const res = await fetch(`${NTFY_BASE}/${topic}/json?poll=1&since=30m`, { cache: "no-store" });
+          if (!res.ok) return;
+          ntfyConnected = true;
+          updateGlobalSyncBadge();
+          const raw = await res.text();
+          const lines = raw.split("\n").filter(Boolean);
+          for (const line of lines) {
+            try {
+              const wrapper = JSON.parse(line);
+              if (wrapper && wrapper.event === "message" && wrapper.message) {
+                if (wrapper.id && markMsgSeen("ntfy_" + wrapper.id)) continue;
+                processEnvelopeString(wrapper.message);
+              }
+            } catch (e) {}
+          }
+        } catch (e) {}
+      }
+
+      function publishNtfy(topic, envelopeObj) {
+        try {
+          fetch(`${NTFY_BASE}/${topic}`, {
+            method: "POST",
+            body: JSON.stringify(envelopeObj),
+            keepalive: true
+          }).then((r) => {
+            if (r && r.ok && !ntfyConnected) {
+              ntfyConnected = true;
+              updateGlobalSyncBadge();
+            }
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      // =====================================================================
+      // 3. CONSTANTS & 92 REAL IPL/INTL PLAYERS (STRICTLY ZERO PAKISTAN!)
+      // =====================================================================
       const ROOM_TTL = 12 * 60 * 60 * 1000;
       const AI_TIMER_SECONDS = 12;
       const SOLD_BREAK_SECONDS = 20;
@@ -1373,7 +1451,6 @@
       }
 
       const REAL_PLAYERS = [
-        // Marquee & Capped Batsmen (28)
         mkP("R01","Virat Kohli","IND","Marquee","Batsman","Top-Order Anchor",200,97,45,94,97,18),
         mkP("R02","Rohit Sharma","IND","Marquee","Batsman","Powerplay Destroyer",200,95,48,88,95,45),
         mkP("R03","Suryakumar Yadav","IND","Marquee","Batsman","360-Degree Finisher",200,97,40,91,96,63),
@@ -1402,8 +1479,6 @@
         mkP("R26","Devdutt Padikkal","IND","Capped Indian","Batsman","Left-Hand Top Order",75,81,40,84,80,37),
         mkP("R27","Angkrish Raghuvanshi","IND","Emerging Star","Batsman","Young Strokeplay",50,81,42,86,81,18),
         mkP("R28","Nehal Wadhera","IND","Uncapped Indian","Batsman","Middle-Order Leftie",50,81,45,85,80,14),
-
-        // Wicket-Keepers (16)
         mkP("R29","MS Dhoni","IND","Marquee","Wicket-Keeper","Ice-Cool Finisher",200,92,40,97,95,7),
         mkP("R30","Heinrich Klaasen","RSA","Marquee","Wicket-Keeper","Spin Destroyer WK",200,96,40,90,96,45),
         mkP("R31","Jos Buttler","ENG","Marquee","Wicket-Keeper","Explosive Opener WK",200,95,40,91,95,63),
@@ -1420,8 +1495,6 @@
         mkP("R42","Jitesh Sharma","IND","Capped Indian","Wicket-Keeper","Death-Overs WK",75,83,40,88,83,99),
         mkP("R43","Prabhsimran Singh","IND","Uncapped Indian","Wicket-Keeper","Fearless Opener WK",50,82,40,84,82,84),
         mkP("R44","Litton Das","BAN","Capped Overseas","Wicket-Keeper","Classical WK Batter",75,82,40,87,81,16),
-
-        // All-Rounders (24)
         mkP("R45","Hardik Pandya","IND","Marquee","All-Rounder","Pace Finisher AR",200,91,88,93,95,33),
         mkP("R46","Sunil Narine","WI","Marquee","All-Rounder","Mystery Spin & Pinch",200,88,94,88,95,74),
         mkP("R47","Ravindra Jadeja","IND","Marquee","All-Rounder","3D Spin All-Rounder",200,86,91,98,94,8),
@@ -1446,8 +1519,6 @@
         mkP("R66","Sikandar Raza","ZIM","Capped Overseas","All-Rounder","Mystery Spin AR",75,83,81,88,84,24),
         mkP("R67","Bas de Leede","NED","Capped Overseas","All-Rounder","Seam All-Rounder",50,79,80,86,81,5),
         mkP("R68","Curtis Campher","IRE","Capped Overseas","All-Rounder","Utility Pace AR",50,78,79,85,80,85),
-
-        // Bowlers (24)
         mkP("R69","Jasprit Bumrah","IND","Marquee","Bowler","Yorker King",200,45,99,88,99,93),
         mkP("R70","Rashid Khan","AFG","Marquee","Bowler","Leg-Spin Wizard",200,76,97,92,97,19),
         mkP("R71","Pat Cummins","AUS","Marquee","Bowler","Captain Express Pace",200,72,94,89,95,30),
@@ -1474,7 +1545,6 @@
         mkP("R92","Avesh Khan","IND","Capped Indian","Bowler","Middle & Death Pace",100,46,85,84,85,65)
       ];
 
-      // Strictly Non-Pakistan Procedural Name Pools
       const GEN_FIRST_IN = ["Aarav","Vihaan","Aditya","Sai","Arjun","Reyansh","Kabir","Rohan","Karthik","Pranav","Nikhil","Siddharth","Varun","Harsha","Teja","Surya","Vikram","Manish","Deepak","Yash","Aniket","Gaurav","Shubham","Prateek","Ritvik","Tanmay","Aakash","Naveen","Sandeep","Raghav"];
       const GEN_LAST_IN  = ["Reddy","Sharma","Verma","Nair","Patel","Kulkarni","Joshi","Rao","Naidu","Deshmukh","Choudhary","Yadav","Thakur","Bhat","Iyer","Menon","Mishra","Pandey","Tiwari","Singh","Bansal","Agarwal","Chauhan","Rathore","Dubey","Saxena","Gowda","Shetty","Malhotra","Kapoor"];
       const GEN_FIRST_OS = ["Liam","Noah","Ethan","Lucas","Mason","Callum","Dylan","Nathan","Ryan","Owen","Kieran","Mitch","Aidan","Devon","Kyle","Toby","Bryn","Lukas","Finn","Caleb"];
@@ -1483,7 +1553,7 @@
       const GEN_PRICES   = [20, 50, 75, 100, 150];
 
       // =====================================================================
-      // 3. INLINE SVG BROADCAST PLAYER PORTRAIT GENERATOR
+      // 4. INLINE SVG BROADCAST PLAYER PORTRAIT GENERATOR
       // =====================================================================
       function generatePlayerPortraitSVG(p) {
         const nation = ALLOWED_NATIONS[p.countryCode] || ALLOWED_NATIONS.IND;
@@ -1514,18 +1584,13 @@
             </defs>
             <rect width="146" height="174" rx="14" fill="url(#${gid}_bg)" />
             <circle cx="73" cy="54" r="54" fill="url(#${gid})" opacity="0.22" />
-            <!-- Jersey Torso -->
             <path d="M22 174 C24 128, 44 112, 73 112 C102 112, 122 128, 124 174 Z" fill="url(#${gid})" />
             <path d="M55 114 L73 130 L91 114" fill="none" stroke="#f8fafc" stroke-width="3" opacity="0.85"/>
-            <!-- Neck & Head -->
             <rect x="64" y="96" width="18" height="20" rx="6" fill="#d6a37a" />
             <circle cx="73" cy="72" r="26" fill="#e2b48b" />
-            <!-- Cap / Helmet Visor -->
             <path d="M47 68 C47 48, 99 48, 99 68 Z" fill="${nation.c1}" />
             <path d="M46 67 Q73 60 102 68" stroke="${borderCol}" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <!-- Jersey Number -->
             <text x="73" y="156" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900" font-family="sans-serif" opacity="0.95">${p.jerseyNo || 7}</text>
-            <!-- Top Badges -->
             <rect x="8" y="8" width="38" height="20" rx="6" fill="rgba(7,13,31,0.78)" />
             <text x="27" y="22" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="sans-serif">${p.countryCode}</text>
             <rect x="104" y="8" width="34" height="20" rx="6" fill="rgba(7,13,31,0.78)" />
@@ -1537,7 +1602,7 @@
       }
 
       // =====================================================================
-      // 4. LOCAL STORAGE & GLOBAL STATE
+      // 5. LOCAL STORAGE, SAFE ID GENERATOR & STATE
       // =====================================================================
       const K_BID = "ipl_p3_browser_id";
       const K_SESSION = "ipl_p3_last_session";
@@ -1545,32 +1610,147 @@
       const K_OWNED = "ipl_p3_owned_rooms";
       const K_LB = "ipl_p3_leaderboard";
 
+      function genUniqueId(prefix = "ID") {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      }
+
       function loadJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
       function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
       let browserId = localStorage.getItem(K_BID);
       if (!browserId) {
-        browserId = "B_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        browserId = genUniqueId("B");
         localStorage.setItem(K_BID, browserId);
       }
 
-      let selectedCreateMode = "fair_ai"; // "fair_ai" | "dedicated"
+      let selectedCreateMode = "fair_ai";
       let activeRoomCode = null;
       let myRole = null; // "host" | "player"
       let myParticipantId = null;
       let roomState = null;
       let roomsMap = new Map();
-      let leaderboardHistory = loadJson(K_LB, []); // Array of { matchId, dateStr, ts, roomTitle, winnerName, entries: [...] }
+      let leaderboardHistory = loadJson(K_LB, []);
       let homeLbTab = "daily";
       let resLbTab = "daily";
       let modalTargetCode = null;
       let localP11 = { ids: new Set(), captainId: null, viceCaptainId: null };
-      let processedCmdIds = new Set();
       let aiTickInterval = null;
+      let lobbyHeartbeatInterval = null;
+
+      // Layer 3: Same-device BroadcastChannel + storage event listener
       const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(NS + "_bc") : null;
+      if (bc) {
+        bc.onmessage = (e) => {
+          if (e.data && typeof e.data === "string") processEnvelopeString(e.data);
+        };
+      }
+      window.addEventListener("storage", (e) => {
+        if (e.key === `${NS}_relay_bus` && e.newValue) {
+          processEnvelopeString(e.newValue);
+        } else if (e.key === K_LB && e.newValue) {
+          try {
+            leaderboardHistory = JSON.parse(e.newValue);
+            renderLeaderboards();
+          } catch (err) {}
+        }
+      });
+
+      const mqttPool = new ParallelMqttPool(
+        MQTT_BROKERS,
+        () => updateGlobalSyncBadge(),
+        (topic, payloadStr) => {
+          if (!ntfyConnected) {
+            ntfyConnected = true;
+          }
+          updateGlobalSyncBadge();
+          // Convert MQTT message into unified envelope if needed
+          if (payloadStr && payloadStr.startsWith("{")) {
+            try {
+              const obj = JSON.parse(payloadStr);
+              if (obj && obj.envType) {
+                processEnvelopeString(payloadStr);
+                return;
+              }
+            } catch (e) {}
+          }
+        }
+      );
+
+      function broadcastEnvelope(ntfyTopic, mqttTopic, envelopeObj, retainMqtt = false) {
+        const str = JSON.stringify(envelopeObj);
+        markMsgSeen(envelopeObj.envId);
+
+        // Layer 1: Primary HTTPS Port-443 ntfy.sh
+        publishNtfy(ntfyTopic, envelopeObj);
+
+        // Layer 2: Parallel WSS MQTT
+        mqttPool.publish(mqttTopic, str, retainMqtt);
+
+        // Layer 3: BroadcastChannel + localStorage event
+        if (bc) {
+          try { bc.postMessage(str); } catch (e) {}
+        }
+        try {
+          localStorage.setItem(`${NS}_relay_bus`, str);
+        } catch (e) {}
+      }
+
+      function processEnvelopeString(rawStr) {
+        let env = null;
+        try { env = JSON.parse(rawStr); } catch (e) { return; }
+        if (!env || !env.envType) return;
+        if (env.envId && markMsgSeen(env.envId)) return;
+
+        if (env.envType === "room_state" && env.state) {
+          const st = env.state;
+          const code = st.roomCode;
+          if (!code) return;
+          if (Date.now() - (st.updatedAt || 0) < ROOM_TTL) {
+            const existing = roomsMap.get(code);
+            if (!existing || (st.stateVersion || 0) >= (existing.stateVersion || 0)) {
+              roomsMap.set(code, st);
+            }
+          }
+          if (activeRoomCode === code) {
+            if (myRole === "host") {
+              if (!roomState || (st.stateVersion || 0) > (roomState.stateVersion || 0)) {
+                roomState = st;
+                saveJson(`${NS}_room_${code}`, roomState);
+                renderCurrentView();
+              }
+            } else {
+              roomState = st;
+              renderCurrentView();
+            }
+          } else if (!activeRoomCode) {
+            renderHome();
+          }
+          if (modalTargetCode === code && !document.getElementById("enterRoomModal").classList.contains("hidden")) {
+            openEnterModal(code);
+          }
+        } else if (env.envType === "room_deleted" && env.roomCode) {
+          roomsMap.delete(env.roomCode);
+          if (activeRoomCode === env.roomCode) {
+            showToast("Room was closed by the Host.", "warn");
+            leaveToHome();
+          } else if (!activeRoomCode) {
+            renderHome();
+          }
+        } else if (env.envType === "cmd" && env.roomCode && env.cmd) {
+          if (myRole === "host" && activeRoomCode === env.roomCode && roomState) {
+            processHostCmd(env.cmd);
+          }
+        } else if (env.envType === "leaderboard" && Array.isArray(env.entries)) {
+          const map = new Map();
+          [...leaderboardHistory, ...env.entries].forEach((m) => { if (m && m.matchId) map.set(m.matchId, m); });
+          leaderboardHistory = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 120);
+          saveJson(K_LB, leaderboardHistory);
+          renderLeaderboards();
+        }
+      }
 
       // =====================================================================
-      // 5. UTILITIES
+      // 6. UTILITIES & PLAYER DRAWER
       // =====================================================================
       function escapeHtml(s) {
         const d = document.createElement("div");
@@ -1696,141 +1876,75 @@
         const bowl = (role === "Batsman" || role === "Wicket-Keeper") ? 40 + Math.floor(Math.random() * 14) : 74 + Math.floor(Math.random() * 21);
         const field = 76 + Math.floor(Math.random() * 18);
         const impact = Math.min(95, Math.round(role === "All-Rounder" ? (bat + bowl) / 2 + 2 : Math.max(bat, bowl)));
-        const gid = "G_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
+        const gid = genUniqueId("G");
         used.add(gid);
         state.usedPlayerIds = Array.from(used);
 
         return mkP(gid, name, code, cat, role, role + " Specialist", basePrice, bat, bowl, field, impact, 1 + Math.floor(Math.random() * 99));
       }
 
-      function getNextBid(state) {
+      function getNextBid(state, overrideStep = null) {
         if (!state || !state.currentPlayer) return 0;
         if (!state.highestBidderId) return state.currentPlayer.basePrice;
-        const step = state.bidStep === "auto"
+        const stepMode = overrideStep || state.bidStep || "auto";
+        const step = stepMode === "auto"
           ? (state.currentBid < 200 ? 25 : state.currentBid < 500 ? 50 : 100)
-          : parseInt(state.bidStep, 10) || 25;
+          : parseInt(stepMode, 10) || 25;
         return state.currentBid + step;
       }
 
       // =====================================================================
-      // 6. MQTT & BROADCAST CHANNEL SYNC
+      // 7. STATE PUBLISHING & COMMAND DISPATCH
       // =====================================================================
-      const mqtt = new PureMqttClient(
-        BROKERS,
-        (status, text) => {
-          const pill = document.getElementById("mqttStatusPill");
-          pill.className = "status-pill " + status;
-          document.getElementById("mqttStatusText").textContent = text;
-          if (status === "live" && myRole === "host" && roomState && activeRoomCode) {
-            publishRoomState();
-          }
-        },
-        (topic, payloadStr) => handleIncoming(topic, payloadStr)
-      );
+      let localPreferredStep = "auto";
 
-      if (bc) {
-        bc.onmessage = (e) => { if (e.data && e.data.topic) handleIncoming(e.data.topic, e.data.payloadStr); };
-      }
-
-      function pubBoth(topic, payloadStr, retain = false) {
-        mqtt.publish(topic, payloadStr, retain);
-        if (bc) bc.postMessage({ topic, payloadStr });
-      }
-
-      function publishRoomState() {
+      function publishRoomState(alsoAnnounceLobby = true) {
         if (myRole !== "host" || !roomState || !activeRoomCode) return;
         roomState.stateVersion = (roomState.stateVersion || 0) + 1;
         roomState.updatedAt = Date.now();
         saveJson(`${NS}_room_${activeRoomCode}`, roomState);
         roomsMap.set(activeRoomCode, roomState);
-        pubBoth(`${NS}/rooms/${activeRoomCode}`, JSON.stringify(roomState), true);
+
+        const env = {
+          envId: genUniqueId("ST"),
+          envType: "room_state",
+          state: roomState
+        };
+
+        broadcastEnvelope(`ipl_pro_room_v3_${activeRoomCode}`, `${NS}/rooms/${activeRoomCode}`, env, true);
+        if (alsoAnnounceLobby) {
+          publishNtfy(NTFY_LOBBY_TOPIC, env);
+        }
         renderCurrentView();
       }
 
       function publishLeaderboard() {
         saveJson(K_LB, leaderboardHistory);
-        pubBoth(`${NS}/leaderboard`, JSON.stringify(leaderboardHistory), true);
+        const env = {
+          envId: genUniqueId("LB"),
+          envType: "leaderboard",
+          entries: leaderboardHistory
+        };
+        broadcastEnvelope(NTFY_LOBBY_TOPIC, `${NS}/leaderboard`, env, true);
       }
 
       function sendCmd(code, cmd) {
-        const env = { cmdId: "C_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), ...cmd };
+        const fullCmd = { cmdId: genUniqueId("CMD"), ...cmd };
         if (myRole === "host" && activeRoomCode === code && roomState) {
-          processHostCmd(env);
+          processHostCmd(fullCmd);
           return;
         }
-        pubBoth(`${NS}/cmd/${code}`, JSON.stringify(env), false);
-      }
-
-      function handleIncoming(topic, payloadStr) {
-        // 1. Leaderboard topic
-        if (topic === `${NS}/leaderboard`) {
-          try {
-            const incoming = JSON.parse(payloadStr);
-            if (Array.isArray(incoming)) {
-              const map = new Map();
-              [...leaderboardHistory, ...incoming].forEach((m) => { if (m && m.matchId) map.set(m.matchId, m); });
-              leaderboardHistory = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 120);
-              saveJson(K_LB, leaderboardHistory);
-              renderLeaderboards();
-            }
-          } catch (e) {}
-          return;
-        }
-
-        // 2. Rooms topic
-        if (topic.startsWith(`${NS}/rooms/`)) {
-          const code = topic.slice(`${NS}/rooms/`.length);
-          if (!payloadStr || payloadStr.trim() === "") {
-            roomsMap.delete(code);
-            if (activeRoomCode === code) {
-              showToast("Room was closed by the Host.", "warn");
-              leaveToHome();
-            } else if (!activeRoomCode) {
-              renderHome();
-            }
-            return;
-          }
-          try {
-            const st = JSON.parse(payloadStr);
-            if (!st || !st.roomCode) return;
-            if (Date.now() - (st.updatedAt || 0) < ROOM_TTL) {
-              roomsMap.set(code, st);
-            }
-            if (activeRoomCode === code) {
-              if (myRole === "host") {
-                if (!roomState || (st.stateVersion || 0) > (roomState.stateVersion || 0)) {
-                  roomState = st;
-                  saveJson(`${NS}_room_${code}`, roomState);
-                  renderCurrentView();
-                }
-              } else {
-                roomState = st;
-                renderCurrentView();
-              }
-            } else if (!activeRoomCode) {
-              renderHome();
-            }
-            if (modalTargetCode === code && !document.getElementById("enterRoomModal").classList.contains("hidden")) {
-              openEnterModal(code);
-            }
-          } catch (e) {}
-          return;
-        }
-
-        // 3. Player commands (Host processes)
-        if (myRole === "host" && activeRoomCode && topic === `${NS}/cmd/${activeRoomCode}`) {
-          try {
-            const cmd = JSON.parse(payloadStr);
-            if (!cmd || !cmd.cmdId || processedCmdIds.has(cmd.cmdId)) return;
-            processedCmdIds.add(cmd.cmdId);
-            if (processedCmdIds.size > 400) processedCmdIds = new Set(Array.from(processedCmdIds).slice(-200));
-            processHostCmd(cmd);
-          } catch (e) {}
-        }
+        const env = {
+          envId: genUniqueId("ENV"),
+          envType: "cmd",
+          roomCode: code,
+          cmd: fullCmd
+        };
+        broadcastEnvelope(`ipl_pro_room_v3_${code}`, `${NS}/cmd/${code}`, env, false);
       }
 
       // =====================================================================
-      // 7. HOST AUTHORITATIVE LOGIC + FAIR AI AUCTIONEER ENGINE
+      // 8. HOST AUTHORITATIVE LOGIC + FAIR AI AUCTIONEER + 20s COOLDOWN
       // =====================================================================
       function isAiAutoActive() {
         if (!roomState) return false;
@@ -1841,7 +1955,7 @@
         if (!roomState) return;
         roomState.chat = roomState.chat || [];
         roomState.chat.push({
-          id: "M_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+          id: genUniqueId("M"),
           sender, text, isSystem, ts: Date.now()
         });
         if (roomState.chat.length > 60) roomState.chat = roomState.chat.slice(-60);
@@ -1855,7 +1969,7 @@
       function processHostCmd(cmd) {
         if (myRole !== "host" || !roomState) return;
 
-        if (cmd.type === "ping") { publishRoomState(); return; }
+        if (cmd.type === "ping") { publishRoomState(false); return; }
 
         if (cmd.type === "join") {
           const exists = roomState.participants.find((p) => p.id === cmd.participantId);
@@ -1876,12 +1990,12 @@
             addChatMessage("System", `${cmd.name} joined the auction room!`, true);
             showToast(`${cmd.name} joined!`, "success");
           }
-          publishRoomState();
+          publishRoomState(true);
           return;
         }
 
         if (cmd.type === "rejoin") {
-          publishRoomState();
+          publishRoomState(false);
           return;
         }
 
@@ -1889,13 +2003,13 @@
           const txt = String(cmd.text || "").trim().slice(0, 180);
           if (txt) {
             addChatMessage(cmd.sender || "Player", txt, false);
-            publishRoomState();
+            publishRoomState(false);
           }
           return;
         }
 
         if (cmd.type === "bid") {
-          hostPlaceBid(cmd.participantId);
+          hostPlaceBid(cmd.participantId, cmd.stepMode || null);
           return;
         }
 
@@ -1914,17 +2028,17 @@
           if (allLocked) {
             finalizeAndScoreAuction();
           } else {
-            publishRoomState();
+            publishRoomState(false);
           }
         }
       }
 
-      function hostPlaceBid(pid) {
+      function hostPlaceBid(pid, stepMode = null) {
         if (!roomState || roomState.cooldown || (roomState.phase !== "auction" && roomState.phase !== "unsold_round") || !roomState.currentPlayer) return;
         const bidder = roomState.participants.find((p) => p.id === pid);
         if (!bidder || bidder.leftCurrentLot) return;
 
-        const nextBid = getNextBid(roomState);
+        const nextBid = getNextBid(roomState, stepMode);
         if (roomState.highestBidderId === bidder.id || bidder.remainingBudget < nextBid) return;
 
         roomState.bidHistory.push({ bid: roomState.currentBid, bidderId: roomState.highestBidderId, bidderName: roomState.highestBidderName });
@@ -1934,7 +2048,7 @@
         roomState.commentary = `🔥 ${bidder.name} bids ${formatMoney(nextBid)} for ${roomState.currentPlayer.name}!`;
         resetLotTimer();
         checkAutoResolveAfterLeaveOrBid();
-        publishRoomState();
+        publishRoomState(false);
       }
 
       function hostLeaveLot(pid) {
@@ -1946,7 +2060,7 @@
         addChatMessage("System", `${p.name} left / not interested in ${roomState.currentPlayer.name}.`, true);
         roomState.commentary = `${p.name} opted out for ${roomState.currentPlayer.name}.`;
         checkAutoResolveAfterLeaveOrBid();
-        publishRoomState();
+        publishRoomState(false);
       }
 
       function checkAutoResolveAfterLeaveOrBid() {
@@ -1991,7 +2105,6 @@
 
         addChatMessage("AI Auctioneer", `🔨 SOLD! ${pl.name} goes to ${winName} for ${formatMoney(price)} (Purse Debited). Next player in ${SOLD_BREAK_SECONDS}s!`, true);
 
-        // Start synchronized 20-second SOLD celebration & cooldown break
         roomState.currentBid = 0;
         roomState.highestBidderId = null;
         roomState.highestBidderName = null;
@@ -2007,7 +2120,7 @@
           buyerRemainingPurse: updatedPurse,
           prevMsg: `🔨 SOLD! ${pl.name} → ${winName} (${formatMoney(price)})`
         };
-        publishRoomState();
+        publishRoomState(false);
       }
 
       function hostMarkUnsold() {
@@ -2016,7 +2129,6 @@
         if (roomState.phase === "auction") roomState.unsoldList.push(pl);
         addChatMessage("AI Auctioneer", `❌ UNSOLD: ${pl.name} (${formatMoney(pl.basePrice)}).`, true);
 
-        // Start crisp 4-second UNSOLD breather before next player
         roomState.currentBid = 0;
         roomState.highestBidderId = null;
         roomState.highestBidderName = null;
@@ -2029,7 +2141,7 @@
           player: { ...pl },
           prevMsg: `❌ UNSOLD: ${pl.name}. Next player coming up!`
         };
-        publishRoomState();
+        publishRoomState(false);
       }
 
       function finishCooldownAndAdvance() {
@@ -2052,20 +2164,20 @@
           roomState.playerNumber += 1;
           roomState.commentary = `${prevMsg} — Now on stage: ${roomState.currentPlayer.name}!`;
           resetLotTimer();
-          publishRoomState();
+          publishRoomState(false);
         } else if (roomState.phase === "unsold_round") {
           roomState.unsoldIndex += 1;
           if (roomState.unsoldIndex < roomState.unsoldList.length) {
             roomState.currentPlayer = roomState.unsoldList[roomState.unsoldIndex];
             roomState.commentary = `${prevMsg} — Unsold Round: ${roomState.currentPlayer.name}!`;
             resetLotTimer();
-            publishRoomState();
+            publishRoomState(false);
           } else {
             roomState.phase = "playing11";
             roomState.currentPlayer = null;
             roomState.timerEndsAt = null;
             addChatMessage("AI Auctioneer", "Auction complete! Select your Best Playing 11 now.", true);
-            publishRoomState();
+            publishRoomState(true);
           }
         }
       }
@@ -2080,7 +2192,29 @@
             roomState.currentPlayer = roomState.unsoldList[0];
             roomState.currentBid = 0;
             roomState.highestBidderId = null;
-      // AI TIMER TICK (RUNS EVERY 350ms ON HOST & ALL CLIENTS FOR SMOOTH COUNTDOWN)
+            roomState.highestBidderName = null;
+            roomState.bidHistory = [];
+            roomState.participants.forEach((p) => { p.leftCurrentLot = false; });
+            roomState.commentary = `🔄 Unsold Round Started! (${roomState.unsoldList.length} players)`;
+            addChatMessage("AI Auctioneer", `Main auction ended! Unsold Round started (${roomState.unsoldList.length} players).`, true);
+            resetLotTimer();
+            publishRoomState(true);
+          } else {
+            roomState.phase = "playing11";
+            roomState.currentPlayer = null;
+            roomState.timerEndsAt = null;
+            addChatMessage("AI Auctioneer", "Auction ended! Build your Playing 11 now.", true);
+            publishRoomState(true);
+          }
+        } else if (roomState.phase === "unsold_round") {
+          roomState.phase = "playing11";
+          roomState.currentPlayer = null;
+          roomState.timerEndsAt = null;
+          addChatMessage("AI Auctioneer", "Unsold Round complete! Build your Playing 11 now.", true);
+          publishRoomState(true);
+        }
+      }
+
       function startAiTimerLoop() {
         if (aiTickInterval) clearInterval(aiTickInterval);
         aiTickInterval = setInterval(() => {
@@ -2138,7 +2272,7 @@
       }
 
       // =====================================================================
-      // 8. AI PLAYING 11 EVALUATOR & DAILY / 7-DAY WEEKLY LEADERBOARDS
+      // 9. AI PLAYING 11 EVALUATOR (C=2x, VC=1.5x, OS<=4) & LEADERBOARDS
       // =====================================================================
       function evaluatePlaying11(team) {
         const squad = team.squad || [];
@@ -2156,16 +2290,21 @@
         const counts = { WK: 0, BAT: 0, AR: 0, BOWL: 0 };
         let osCount = 0;
         const bats = [], bowls = [];
-        let impactSum = 0;
+        let impactWeightedSum = 0;
+        let weightSum = 0;
 
         xi.forEach((p) => {
           if (p.isOverseas) osCount++;
-          const mult = p.id === team.captainId ? 1.08 : p.id === team.viceCaptainId ? 1.04 : 1.0;
-          impactSum += (p.stats.impact || 78) * mult;
-          if (p.role === "Wicket-Keeper") { counts.WK++; bats.push(p.stats.bat * mult); }
-          else if (p.role === "Batsman") { counts.BAT++; bats.push(p.stats.bat * mult); }
-          else if (p.role === "All-Rounder") { counts.AR++; bats.push(p.stats.bat * mult); bowls.push(p.stats.bowl * mult); }
-          else { counts.BOWL++; bowls.push(p.stats.bowl * mult); }
+          // Captain = 2x impact weight, Vice-Captain = 1.5x impact weight
+          const w = p.id === team.captainId ? 2.0 : p.id === team.viceCaptainId ? 1.5 : 1.0;
+          const bonusMult = p.id === team.captainId ? 1.06 : p.id === team.viceCaptainId ? 1.03 : 1.0;
+          impactWeightedSum += (p.stats.impact || 78) * w;
+          weightSum += w;
+
+          if (p.role === "Wicket-Keeper") { counts.WK++; bats.push(p.stats.bat * bonusMult); }
+          else if (p.role === "Batsman") { counts.BAT++; bats.push(p.stats.bat * bonusMult); }
+          else if (p.role === "All-Rounder") { counts.AR++; bats.push(p.stats.bat * bonusMult); bowls.push(p.stats.bowl * bonusMult); }
+          else { counts.BOWL++; bowls.push(p.stats.bowl * bonusMult); }
         });
 
         bats.sort((a, b) => b - a);
@@ -2182,10 +2321,11 @@
         bal += (counts.BOWL >= 3 && counts.BOWL <= 5) ? 25 : (counts.BOWL === 2 || counts.BOWL === 6 ? 15 : 5);
         if (osCount > 4) bal = Math.max(0, bal - (osCount - 4) * 15);
 
-        const star10 = Math.min(10, (impactSum / n) / 10);
-        const purseBonus = team.remainingBudget >= 0 ? Math.min(0.4, (team.remainingBudget / (team.initialBudget || 10000)) * 0.8) : 0;
+        const star10 = Math.min(10, (impactWeightedSum / (weightSum || 1)) / 10);
+        const cvBonus = (team.captainId && team.viceCaptainId) ? 0.25 : 0;
+        const purseBonus = team.remainingBudget >= 0 ? Math.min(0.35, (team.remainingBudget / (team.initialBudget || 10000)) * 0.7) : 0;
         const comp = Math.min(1, n / 11);
-        const overall = Math.min(10, (bat10 * 0.32 + bowl10 * 0.32 + (bal / 10) * 0.22 + star10 * 0.14 + purseBonus) * comp);
+        const overall = Math.min(10, (bat10 * 0.30 + bowl10 * 0.30 + (bal / 10) * 0.22 + star10 * 0.18 + cvBonus + purseBonus) * comp);
 
         return {
           xi, overall, overallStr: overall.toFixed(1),
@@ -2235,7 +2375,7 @@
           leaderboardHistory = leaderboardHistory.slice(0, 120);
           publishLeaderboard();
         }
-        publishRoomState();
+        publishRoomState(true);
       }
 
       function computeLeaderboard(mode) {
@@ -2311,9 +2451,21 @@
       }
 
       // =====================================================================
-      // 9. ROOM LIFECYCLE (CREATE, JOIN, REJOIN, LEAVE, DELETE)
+      // 10. 0ms INSTANT ROOM CREATION, JOIN, REJOIN, LEAVE & HEARTBEAT
       // =====================================================================
+      function startHostLobbyHeartbeat() {
+        if (lobbyHeartbeatInterval) clearInterval(lobbyHeartbeatInterval);
+        lobbyHeartbeatInterval = setInterval(() => {
+          if (myRole === "host" && roomState && activeRoomCode && (roomState.phase === "lobby" || roomState.phase === "auction" || roomState.phase === "unsold_round")) {
+            roomState.updatedAt = Date.now();
+            const env = { envId: genUniqueId("HB"), envType: "room_state", state: roomState };
+            publishNtfy(NTFY_LOBBY_TOPIC, env);
+          }
+        }, 10000);
+      }
+
       function createRoom() {
+        // ZERO network blocking — executes in 0ms!
         const hostName = document.getElementById("hostNameInput").value.trim();
         const roomTitle = document.getElementById("roomTitleInput").value.trim() || `${hostName}'s IPL Auction`;
         const budgetCr = parseFloat(document.getElementById("budgetInput").value);
@@ -2373,51 +2525,78 @@
         saveJson(K_OWNED, owned);
         saveJson(K_SESSION, { roomCode: code, role: "host", participantId: myParticipantId, name: hostName });
 
-        mqtt.subscribe(`${NS}/cmd/${code}`);
-        mqtt.subscribe(`${NS}/rooms/${code}`);
-        publishRoomState();
-        showToast(`Room ${code} created! Host PIN: ${hostPin}`, "success");
+        // Subscribe to per-room channels & immediately broadcast in background
+        subscribeNtfyTopic(`ipl_pro_room_v3_${code}`, true);
+        mqttPool.subscribe(`${NS}/cmd/${code}`);
+        mqttPool.subscribe(`${NS}/rooms/${code}`);
+
+        publishRoomState(true);
+        startHostLobbyHeartbeat();
+        showToast(`Room ${code} opened! Host PIN: ${hostPin}`, "success");
       }
 
       function enterAsHost(code) {
-        const local = loadJson(`${NS}_room_${code}`, null) || roomsMap.get(code) || null;
-        activeRoomCode = code;
+        const cleanCode = code.toUpperCase();
+        const local = loadJson(`${NS}_room_${cleanCode}`, null) || roomsMap.get(cleanCode) || null;
+        activeRoomCode = cleanCode;
         myRole = "host";
         roomState = local;
         if (local) {
           const hp = local.participants.find((p) => p.id === "H_" + local.hostBrowserId || p.name.toLowerCase() === local.hostName.toLowerCase());
           myParticipantId = local.mode === "fair_ai" && hp ? hp.id : null;
-          saveJson(K_SESSION, { roomCode: code, role: "host", participantId: myParticipantId, name: local.hostName });
+          saveJson(K_SESSION, { roomCode: cleanCode, role: "host", participantId: myParticipantId, name: local.hostName });
         }
-        mqtt.subscribe(`${NS}/cmd/${code}`);
-        mqtt.subscribe(`${NS}/rooms/${code}`);
+        subscribeNtfyTopic(`ipl_pro_room_v3_${cleanCode}`, true);
+        mqttPool.subscribe(`${NS}/cmd/${cleanCode}`);
+        mqttPool.subscribe(`${NS}/rooms/${cleanCode}`);
         closeEnterModal();
-        if (roomState) { publishRoomState(); showToast(`Rejoined ${code} as Auctioneer!`, "success"); }
-        else { showView("lobbyView"); showToast("Syncing room state...", "info"); }
+        startHostLobbyHeartbeat();
+
+        if (roomState) {
+          publishRoomState(true);
+          showToast(`Rejoined ${cleanCode} as Host!`, "success");
+        } else {
+          showView("lobbyView");
+          pollNtfyHistory(`ipl_pro_room_v3_${cleanCode}`);
+          showToast("Syncing room state...", "info");
+        }
       }
 
       function enterAsPlayer(code, pid, name, isRejoin) {
-        activeRoomCode = code;
+        const cleanCode = code.toUpperCase();
+        activeRoomCode = cleanCode;
         myRole = "player";
         myParticipantId = pid;
-        roomState = roomsMap.get(code) || null;
+        roomState = roomsMap.get(cleanCode) || loadJson(`${NS}_room_${cleanCode}`, null) || null;
         localP11 = { ids: new Set(), captainId: null, viceCaptainId: null };
-        saveJson(K_SESSION, { roomCode: code, role: "player", participantId: pid, name });
+        saveJson(K_SESSION, { roomCode: cleanCode, role: "player", participantId: pid, name });
 
-        mqtt.subscribe(`${NS}/rooms/${code}`);
+        subscribeNtfyTopic(`ipl_pro_room_v3_${cleanCode}`, true);
+        mqttPool.subscribe(`${NS}/rooms/${cleanCode}`);
         closeEnterModal();
-        sendCmd(code, { type: isRejoin ? "rejoin" : "join", participantId: pid, name });
-        if (roomState) renderCurrentView();
-        else {
+
+        sendCmd(cleanCode, { type: isRejoin ? "rejoin" : "join", participantId: pid, name });
+        if (roomState) {
+          renderCurrentView();
+        } else {
           showView("lobbyView");
-          document.getElementById("lobbyTitle").textContent = `Room ${code}`;
-          document.getElementById("lobbyInviteCode").textContent = code;
+          document.getElementById("lobbyTitle").textContent = `Room ${cleanCode}`;
+          document.getElementById("lobbyInviteCode").textContent = cleanCode;
           document.getElementById("lobbyPlayerWait").classList.remove("hidden");
         }
-        setTimeout(() => { if (activeRoomCode === code && !roomState) sendCmd(code, { type: "ping" }); }, 1200);
+        setTimeout(() => {
+          if (activeRoomCode === cleanCode && !roomState) {
+            pollNtfyHistory(`ipl_pro_room_v3_${cleanCode}`);
+            sendCmd(cleanCode, { type: "ping" });
+          }
+        }, 1200);
       }
 
       function leaveToHome() {
+        if (activeRoomCode) {
+          unsubscribeNtfyTopic(`ipl_pro_room_v3_${activeRoomCode}`);
+        }
+        clearInterval(lobbyHeartbeatInterval);
         activeRoomCode = null;
         myRole = null;
         roomState = null;
@@ -2428,7 +2607,11 @@
       function deleteActiveRoom() {
         if (myRole !== "host" || !activeRoomCode) return;
         const code = activeRoomCode;
-        pubBoth(`${NS}/rooms/${code}`, "", true);
+        const delEnv = { envId: genUniqueId("DEL"), envType: "room_deleted", roomCode: code };
+        broadcastEnvelope(NTFY_LOBBY_TOPIC, `${NS}/rooms/${code}`, delEnv, false);
+        publishNtfy(`ipl_pro_room_v3_${code}`, delEnv);
+        mqttPool.publish(`${NS}/rooms/${code}`, "", true);
+
         roomsMap.delete(code);
         localStorage.removeItem(`${NS}_room_${code}`);
         const owned = loadJson(K_OWNED, {});
@@ -2442,7 +2625,7 @@
       }
 
       // =====================================================================
-      // 10. VIEW RENDERING
+      // 11. VIEW RENDERING
       // =====================================================================
       function showView(id) {
         ["homeView", "lobbyView", "auctionView", "playing11View", "resultsView"].forEach((v) => {
@@ -2466,18 +2649,16 @@
         document.getElementById("seenCountSpan").textContent = getSeenIds().length;
         renderLeaderboards();
 
-        // Resume Banner
         const sess = loadJson(K_SESSION, null);
         const rb = document.getElementById("resumeBanner");
         if (sess && sess.roomCode) {
           rb.classList.remove("hidden");
           document.getElementById("resumeBannerText").innerHTML =
-            `Last Session: <strong>${escapeHtml(sess.roomCode)}</strong> (${sess.role === "host" ? "Auctioneer" : "Player"}: <strong>${escapeHtml(sess.name)}</strong>)`;
+            `Last Session: <strong>${escapeHtml(sess.roomCode)}</strong> (${sess.role === "host" ? "Host" : "Player"}: <strong>${escapeHtml(sess.name)}</strong>)`;
         } else {
           rb.classList.add("hidden");
         }
 
-        // Merge local owned rooms
         const owned = loadJson(K_OWNED, {});
         Object.keys(owned).forEach((code) => {
           if (!roomsMap.has(code)) {
@@ -2518,7 +2699,7 @@
                 <span class="phase-badge phase-${escapeHtml(r.phase)}">${escapeHtml(r.phase.replace("_", " "))}</span>
                 <span class="meta-pill" style="padding:2px 8px; font-size:0.69rem;">${r.mode === "fair_ai" ? "Fair AI Mode" : "Host Auctioneer"}</span>
               </div>
-              <div style="font-size:0.71rem; color:var(--text-muted); margin-bottom:4px; font-weight:700;">Already Joined (${(r.participants || []).length}):</div>
+              <div style="font-size:0.71rem; color:var(--text-muted); margin-bottom:4px; font-weight:700;">Joined Players (${(r.participants || []).length}):</div>
               <div class="chips-wrap">${chips}</div>
             </div>
           `;
@@ -2534,7 +2715,7 @@
           const b2 = document.createElement("button");
           b2.type = "button";
           b2.className = isMine ? "btn-gold btn-sm" : "btn-slate btn-sm";
-          b2.textContent = "Rejoin as Auctioneer";
+          b2.textContent = "Rejoin as Host";
           b2.addEventListener("click", () => isMine ? enterAsHost(r.roomCode) : openEnterModal(r.roomCode, "host"));
 
           btns.appendChild(b1);
@@ -2589,7 +2770,8 @@
         document.getElementById("auctionModeTag").textContent = roomState.mode === "fair_ai" ? "Fair AI Auctioneer" : "Host Auctioneer";
 
         const pl = roomState.currentPlayer;
-        const nextBid = getNextBid(roomState);
+        const activeStep = isHost ? roomState.bidStep : localPreferredStep;
+        const nextBid = getNextBid(roomState, activeStep);
         const cd = roomState.cooldown;
 
         const cdBox = document.getElementById("cooldownStageBox");
@@ -2613,7 +2795,6 @@
             document.getElementById("cdBuyerPurse").textContent = formatMoney(cd.buyerRemainingPurse || 0);
           }
 
-          // Optional Skip Wait button ONLY in Dedicated Host mode
           document.getElementById("cdSkipWrap").classList.toggle("hidden", !(isHost && roomState.mode === "dedicated"));
           updateCooldownTimerUI();
         } else {
@@ -2652,11 +2833,15 @@
           document.getElementById("stageHighestBidder").textContent = pl ? `Opening bid: ${formatMoney(pl.basePrice)}` : "";
         }
 
-        // Dynamic quick-chat max value
         const maxSug = Math.max(200, (roomState.currentBid || (pl ? pl.basePrice : 100)) + 200);
         const qMax = document.getElementById("quickMaxChip");
         qMax.textContent = `Max ${formatMoney(maxSug)} for me`;
         qMax.dataset.maxText = `Max ${formatMoney(maxSug)} for me`;
+
+        // Step buttons highlight
+        document.querySelectorAll(".step-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.step === String(activeStep));
+        });
 
         // Self Bid + Leave It
         const me = roomState.participants.find((p) => p.id === myParticipantId);
@@ -2678,7 +2863,7 @@
                 : `LOW PURSE (Need ${formatMoney(nextBid)})`;
 
           leaveBtn.disabled = isLead || me.leftCurrentLot;
-          leaveBtn.textContent = me.leftCurrentLot ? "LEFT / NOT INTERESTED ✓" : "Leave It / Not Interested";
+          leaveBtn.textContent = me.leftCurrentLot ? "LEFT / NOT INTERESTED ✓" : "Leave It (Not Interested)";
           document.getElementById("selfPurseInfo").textContent = `Your Balance: ${formatMoney(me.remainingBudget)} • Squad: ${me.squad.length} players`;
         } else {
           selfSec.classList.add("hidden");
@@ -2688,7 +2873,7 @@
         const hostBox = document.getElementById("hostControlsBox");
         if (isHost) {
           hostBox.classList.remove("hidden");
-          document.getElementById("endAuctionBtn").textContent = isUnsold ? "Finish Unsold Round" : "End Main Auction";
+          document.getElementById("endAuctionBtn").textContent = isUnsold ? "Finish Unsold Round" : "End Auction";
           const isDedicated = roomState.mode === "dedicated";
           document.getElementById("dedicatedHostControls").classList.toggle("hidden", !isDedicated);
           const aiBtn = document.getElementById("toggleAiAssistBtn");
@@ -2698,7 +2883,6 @@
             document.getElementById("soldBtn").disabled = !!cd || !roomState.highestBidderId;
             document.getElementById("unsoldBtn").disabled = !!cd || !!roomState.highestBidderId;
             document.getElementById("undoBidBtn").disabled = !!cd || (roomState.bidHistory || []).length === 0;
-            document.querySelectorAll(".step-btn").forEach((b) => b.classList.toggle("active", b.dataset.step === String(roomState.bidStep)));
           }
         } else {
           hostBox.classList.add("hidden");
@@ -2823,7 +3007,7 @@
             const cBtn = document.createElement("button");
             cBtn.type = "button";
             cBtn.className = isC ? "btn-gold btn-sm" : "btn-slate btn-sm";
-            cBtn.textContent = isC ? "Captain (C)" : "Set C";
+            cBtn.textContent = isC ? "Captain (C 2x)" : "Set C";
             cBtn.addEventListener("click", () => {
               localP11.captainId = pl.id;
               if (localP11.viceCaptainId === pl.id) localP11.viceCaptainId = null;
@@ -2833,7 +3017,7 @@
             const vcBtn = document.createElement("button");
             vcBtn.type = "button";
             vcBtn.className = isVC ? "btn-green btn-sm" : "btn-slate btn-sm";
-            vcBtn.textContent = isVC ? "Vice-Capt (VC)" : "Set VC";
+            vcBtn.textContent = isVC ? "Vice-Capt (VC 1.5x)" : "Set VC";
             vcBtn.addEventListener("click", () => {
               localP11.viceCaptainId = pl.id;
               if (localP11.captainId === pl.id) localP11.captainId = null;
@@ -2901,10 +3085,12 @@
       }
 
       // =====================================================================
-      // 11. ENTER / REJOIN MODAL
+      // 12. ENTER / REJOIN MODAL
       // =====================================================================
       function openEnterModal(code, tab = "player") {
         modalTargetCode = code.toUpperCase();
+        pollNtfyHistory(`ipl_pro_room_v3_${modalTargetCode}`);
+
         const r = roomsMap.get(modalTargetCode);
         const owned = loadJson(K_OWNED, {})[modalTargetCode];
         const isMine = !!owned || (r && r.hostBrowserId === browserId);
@@ -2938,8 +3124,8 @@
 
         document.getElementById("modalHostQuickWrap").classList.toggle("hidden", !isMine);
         document.getElementById("modalHostHint").textContent = isMine
-          ? "This browser created this room. Tap below for 1-click Auctioneer rejoin."
-          : "Enter Host Name or 4-digit Host PIN to reclaim Auctioneer control.";
+          ? "This browser created this room. Tap below for 1-click Host rejoin."
+          : "Enter Host Name or 4-digit Host PIN to reclaim Host control.";
         document.getElementById("modalHostVerifyInput").value = "";
 
         setModalTab(tab);
@@ -2960,10 +3146,19 @@
       }
 
       // =====================================================================
-      // 12. EVENT LISTENERS
+      // 13. EVENT LISTENERS
       // =====================================================================
-      document.getElementById("mqttStatusPill").addEventListener("click", () => {
-        if (document.getElementById("mqttStatusPill").classList.contains("offline")) mqtt.retryNow();
+      document.getElementById("syncStatusPill").addEventListener("click", () => {
+        pollNtfyHistory(NTFY_LOBBY_TOPIC);
+        if (activeRoomCode) pollNtfyHistory(`ipl_pro_room_v3_${activeRoomCode}`);
+        mqttPool.retryNow();
+        showToast("Refreshing live sync...", "info");
+      });
+
+      document.getElementById("refreshRoomsBtn").addEventListener("click", () => {
+        pollNtfyHistory(NTFY_LOBBY_TOPIC);
+        renderHome();
+        showToast("Refreshed active rooms!", "info");
       });
 
       document.getElementById("modeFairAiBtn").addEventListener("click", () => {
@@ -2989,7 +3184,7 @@
         const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
         if (code.length < 4) { showToast("Enter a valid Room Code.", "error"); return; }
         if (!name) { openEnterModal(code, "player"); return; }
-        const pid = "P_" + browserId + "_" + Math.random().toString(36).slice(2, 6);
+        const pid = genUniqueId("P_" + browserId.slice(0, 6));
         enterAsPlayer(code, pid, name, false);
       });
 
@@ -3006,7 +3201,6 @@
 
       document.getElementById("leaveRoomBtn").addEventListener("click", leaveToHome);
 
-      // Invite buttons for everyone
       const copyCodeFn = () => activeRoomCode && copyText(activeRoomCode, "Room Code copied: " + activeRoomCode);
       const copyLinkFn = () => activeRoomCode && copyText(getInviteUrl(activeRoomCode), "Invite Link copied!");
       const shareFn = () => activeRoomCode && shareInvite(activeRoomCode);
@@ -3014,21 +3208,19 @@
       ["lobbyCopyLinkBtn", "aucCopyLinkBtn"].forEach((id) => document.getElementById(id).addEventListener("click", copyLinkFn));
       ["lobbyShareBtn", "aucShareBtn"].forEach((id) => document.getElementById(id).addEventListener("click", shareFn));
 
-      // Delete modal
       const openDel = () => document.getElementById("confirmDeleteModal").classList.remove("hidden");
       document.getElementById("lobbyDeleteRoomBtn").addEventListener("click", openDel);
       document.getElementById("resultsDeleteRoomBtn").addEventListener("click", openDel);
       document.getElementById("cancelDeleteBtn").addEventListener("click", () => document.getElementById("confirmDeleteModal").classList.add("hidden"));
       document.getElementById("confirmDeleteBtn").addEventListener("click", deleteActiveRoom);
 
-      // Enter modal
       document.getElementById("closeEnterModalBtn").addEventListener("click", closeEnterModal);
       document.getElementById("mTabPlayer").addEventListener("click", () => setModalTab("player"));
       document.getElementById("mTabHost").addEventListener("click", () => setModalTab("host"));
       document.getElementById("modalJoinNewBtn").addEventListener("click", () => {
         const name = document.getElementById("modalNewPlayerName").value.trim();
         if (!name) { showToast("Enter your name.", "error"); return; }
-        enterAsPlayer(modalTargetCode, "P_" + browserId + "_" + Math.random().toString(36).slice(2, 6), name, false);
+        enterAsPlayer(modalTargetCode, genUniqueId("P_" + browserId.slice(0, 6)), name, false);
       });
       document.getElementById("modalHostQuickBtn").addEventListener("click", () => modalTargetCode && enterAsHost(modalTargetCode));
       document.getElementById("modalHostVerifyBtn").addEventListener("click", () => {
@@ -3041,7 +3233,6 @@
         enterAsHost(modalTargetCode);
       });
 
-      // Start Auction
       document.getElementById("startAuctionBtn").addEventListener("click", () => {
         if (myRole !== "host" || !roomState || roomState.participants.length < 2) return;
         roomState.phase = "auction";
@@ -3060,18 +3251,22 @@
         roomState.commentary = `🏏 Auction Live! First player: ${roomState.currentPlayer.name} (${formatMoney(roomState.currentPlayer.basePrice)})`;
         addChatMessage("AI Auctioneer", `IPL Auction Started! Common Purse: ${formatMoney(roomState.budgetLakhs)}.`, true);
         resetLotTimer();
-        publishRoomState();
+        publishRoomState(true);
       });
 
-      // Bidding & Leave It
       document.getElementById("selfBidBtn").addEventListener("click", () => {
-        if (activeRoomCode && myParticipantId) sendCmd(activeRoomCode, { type: "bid", participantId: myParticipantId });
+        if (activeRoomCode && myParticipantId) {
+          sendCmd(activeRoomCode, {
+            type: "bid",
+            participantId: myParticipantId,
+            stepMode: myRole === "host" ? roomState.bidStep : localPreferredStep
+          });
+        }
       });
       document.getElementById("selfLeaveLotBtn").addEventListener("click", () => {
         if (activeRoomCode && myParticipantId) sendCmd(activeRoomCode, { type: "leave_lot", participantId: myParticipantId });
       });
 
-      // Chat & Quick Chat
       function sendChatText(text) {
         if (!activeRoomCode || !text.trim()) return;
         const me = roomState && roomState.participants.find((p) => p.id === myParticipantId);
@@ -3098,7 +3293,6 @@
         });
       });
 
-      // Host Auction Controls
       document.getElementById("skipCooldownBtn").addEventListener("click", () => {
         if (myRole === "host" && roomState && roomState.mode === "dedicated" && roomState.cooldown) {
           finishCooldownAndAdvance();
@@ -3112,24 +3306,27 @@
         roomState.currentBid = prev.bid;
         roomState.highestBidderId = prev.bidderId;
         roomState.highestBidderName = prev.bidderName;
-        publishRoomState();
+        publishRoomState(false);
       });
       document.getElementById("endAuctionBtn").addEventListener("click", hostEndAuction);
       document.getElementById("toggleAiAssistBtn").addEventListener("click", () => {
         if (myRole !== "host" || !roomState) return;
         roomState.aiAutoAssist = !roomState.aiAutoAssist;
         resetLotTimer();
-        publishRoomState();
+        publishRoomState(false);
       });
       document.querySelectorAll(".step-btn").forEach((b) => {
         b.addEventListener("click", () => {
-          if (myRole !== "host" || !roomState) return;
-          roomState.bidStep = b.dataset.step;
-          publishRoomState();
+          localPreferredStep = b.dataset.step;
+          if (myRole === "host" && roomState) {
+            roomState.bidStep = b.dataset.step;
+            publishRoomState(false);
+          } else {
+            renderAuction();
+          }
         });
       });
 
-      // Playing 11
       document.getElementById("autoPick11Btn").addEventListener("click", () => {
         if (!roomState || !myParticipantId) return;
         const me = roomState.participants.find((p) => p.id === myParticipantId);
@@ -3175,6 +3372,7 @@
         roomState.unsoldList = [];
         roomState.unsoldIndex = 0;
         roomState.timerEndsAt = null;
+        roomState.cooldown = null;
         roomState.participants.forEach((p) => {
           p.remainingBudget = roomState.budgetLakhs;
           p.spent = 0;
@@ -3186,11 +3384,10 @@
           p.leftCurrentLot = false;
         });
         localP11 = { ids: new Set(), captainId: null, viceCaptainId: null };
-        publishRoomState();
+        publishRoomState(true);
         showToast("Fresh auction lobby ready!", "success");
       });
 
-      // Leaderboard Tabs
       document.getElementById("homeLbDailyTab").addEventListener("click", () => {
         homeLbTab = "daily";
         document.getElementById("homeLbDailyTab").classList.add("active");
@@ -3217,16 +3414,18 @@
       });
 
       // =====================================================================
-      // 13. 0ms INSTANT BOOTSTRAP
+      // 14. 0ms INSTANT BOOTSTRAP (NO NETWORK WAIT)
       // =====================================================================
       document.getElementById("hostPinInput").value = genPin();
       renderHome();
       showView("homeView");
       startAiTimerLoop();
 
-      mqtt.subscribe(`${NS}/rooms/+`);
-      mqtt.subscribe(`${NS}/leaderboard`);
-      mqtt.start();
+      // Start Layer 1 (HTTPS Port-443 ntfy.sh SSE + History Poll) & Layer 2 (Parallel WSS MQTT)
+      subscribeNtfyTopic(NTFY_LOBBY_TOPIC, false);
+      mqttPool.subscribe(`${NS}/rooms/+`);
+      mqttPool.subscribe(`${NS}/leaderboard`);
+      mqttPool.start();
 
       const params = new URLSearchParams(window.location.search);
       const urlRoom = params.get("room");
