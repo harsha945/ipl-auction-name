@@ -6,44 +6,79 @@
 <title>Cricket Pro Live Auction</title>
 <style>
 :root{
-  --bg:#0b1220;--card:#131c31;--card2:#192540;--inp:#080e1a;--bd:#243354;--bd2:#334873;
-  --txt:#f8fafc;--mut:#94a3b8;--gold:#facc15;--grn:#22c55e;--red:#ef4444;--amb:#f59e0b;--cyn:#38bdf8;--pur:#c084fc;
+  --bg:#080e1c;--bg2:#0e172a;--card:#131f38;--card2:#1a2947;--inp:#070d1a;
+  --bd:#243559;--bd2:#344c7d;--txt:#f8fafc;--mut:#94a3b8;
+  --gold:#facc15;--grn:#22c55e;--red:#ef4444;--amb:#f59e0b;--cyn:#38bdf8;--pur:#c084fc;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at top,#172554 0%,var(--bg) 55%,#050912 100%);color:var(--txt);min-height:100vh;line-height:1.4;overflow-x:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(circle at top,#172554 0%,var(--bg) 55%,#040711 100%);
+  color:var(--txt);min-height:100vh;line-height:1.4;overflow-x:hidden;
+}
 button,input,select{font-family:inherit}
-button{cursor:pointer;border:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;transition:transform .08s,opacity .15s}
+button{
+  cursor:pointer;border:none;border-radius:10px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:8px 14px;transition:transform .08s,opacity .15s;
+}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.42;cursor:not-allowed}
-input,select{width:100%;background:var(--inp);color:var(--txt);border:1.5px solid var(--bd2);border-radius:10px;padding:10px 12px;font-size:.94rem;outline:none}
+input,select{
+  width:100%;background:var(--inp);color:var(--txt);
+  border:1.5px solid var(--bd2);border-radius:10px;padding:10px 12px;font-size:.94rem;outline:none;
+}
 input:focus,select:focus{border-color:var(--gold)}
 .hidden{display:none!important}
 
 /* PAUSE BANNER */
-.pause-bar{position:sticky;top:0;z-index:95;background:linear-gradient(90deg,#991b1b,#b45309,#991b1b);border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pause-bar{
+  position:sticky;top:0;z-index:95;
+  background:linear-gradient(90deg,#991b1b,#b45309,#991b1b);
+  border-bottom:2px solid var(--gold);padding:10px 14px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
 .pause-bar strong{color:#fff;font-size:.92rem}
 
 /* HEADER */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:10px 14px}
+.topbar{
+  position:sticky;top:0;z-index:40;background:rgba(8,14,28,.95);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:10px 14px;
+}
 body.paused .topbar{position:relative}
 .topbar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#facc15,#d97706);color:#0b1220;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem}
+.logo{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#facc15,#d97706);color:#080e1c;
+  font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem;
+}
 .b-title{font-size:1rem;font-weight:900;color:var(--gold)}
 .b-sub{font-size:.7rem;color:var(--mut)}
 .h-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.73rem;font-weight:800;background:#0d162c;border:1px solid var(--bd2);color:var(--txt);min-height:34px}
-.pill.live{color:#86efac;border-color:rgba(34,197,94,.45)}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:.74rem;font-weight:800;background:#0d162c;border:1px solid var(--bd2);color:var(--txt);min-height:34px;
+}
+.pill.live{color:#86efac;border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.1)}
+.pill.warn{color:#fde047;border-color:rgba(250,204,21,.45)}
+.pill.off{color:#fca5a5;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
 
 /* CONTAINERS & CARDS */
-.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 64px}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 68px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:15px;margin-bottom:14px}
 .card-gold{border:2px solid var(--gold);box-shadow:0 0 24px rgba(250,204,21,.12)}
-.sec-h{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);margin-bottom:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.err-box{background:rgba(239,68,68,.2);border:1.5px solid var(--red);color:#fecaca;padding:9px 12px;border-radius:10px;font-size:.83rem;font-weight:700;margin-top:10px;text-align:center}
+.sec-h{
+  font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);
+  margin-bottom:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.err-box{
+  background:rgba(239,68,68,.2);border:1.5px solid var(--red);color:#fecaca;
+  padding:9px 12px;border-radius:10px;font-size:.83rem;font-weight:700;margin-top:10px;text-align:center;
+}
 
 /* BUTTONS */
-.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#0b1220;font-weight:900}
+.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#080e1c;font-weight:900}
 .btn-grn{background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-weight:900}
 .btn-red{background:#dc2626;color:#fff}
 .btn-red-s{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
@@ -80,8 +115,9 @@ body.paused .topbar{position:relative}
 .t-pur{background:rgba(192,132,252,.2);color:#e9d5ff;border:1px solid rgba(192,132,252,.45)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:.73rem;font-weight:600;padding:4px 9px;border-radius:999px;background:#070d1c;border:1px solid var(--bd2);color:#e2e8f0}
+.chip-btn{font-size:.75rem;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.45);color:#fef08a;min-height:30px}
 
-/* PROMINENT INVITE PANEL */
+/* INVITE PANEL */
 .inv-panel{background:linear-gradient(135deg,rgba(250,204,21,.13),rgba(25,37,64,.95));border:2px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:14px}
 .inv-code-lg{font-family:ui-monospace,Consolas,monospace;font-size:1.55rem;font-weight:900;letter-spacing:3px;color:var(--gold)}
 .inv-url-box{background:#070d1c;border:1px solid var(--bd2);border-radius:9px;padding:8px 10px;font-size:.76rem;color:#cbd5e1;word-break:break-all;margin:8px 0}
@@ -118,7 +154,7 @@ body.paused .topbar{position:relative}
 .cd-st small{display:block;font-size:.66rem;color:var(--mut);text-transform:uppercase}
 .cd-st strong{font-size:.98rem}
 
-/* CHAT */
+/* CHAT & LOGS */
 .chat-log{height:190px;overflow-y:auto;background:#070d1c;border:1px solid var(--bd);border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:6px;font-size:.81rem}
 .c-msg{padding:6px 8px;border-radius:8px;background:#131f3a}
 .c-msg.sys{background:rgba(245,158,11,.13);color:#fde68a;font-size:.77rem}
@@ -139,7 +175,7 @@ body.paused .topbar{position:relative}
 .p11-c.sel{border-color:var(--gold);background:rgba(250,204,21,.12)}
 .tabs{display:flex;gap:6px;background:#070d1c;padding:4px;border-radius:10px;margin-bottom:10px}
 .tab{flex:1;background:transparent;color:var(--mut);font-size:.8rem;min-height:34px}
-.tab.active{background:var(--gold);color:#0b1220}
+.tab.active{background:var(--gold);color:#080e1c}
 table{width:100%;border-collapse:collapse;font-size:.82rem}
 th,td{padding:8px 7px;border-bottom:1px solid var(--bd);text-align:left}
 th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1c}
@@ -161,11 +197,11 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
 <!-- UNIVERSAL PAUSE BANNER -->
 <div id="pauseBar" class="pause-bar hidden">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-    <span class="tag t-gold">⏸ PAUSED</span>
+    <span class="tag t-gold">⏸️ PAUSED</span>
     <strong id="pauseWhoTxt">Auction Paused</strong>
     <span id="pauseTimerTxt" class="chip">00:00</span>
   </div>
-  <button type="button" id="resumeBtn" class="btn-grn btn-sm">▶ Resume Auction</button>
+  <button type="button" id="resumeBtn" class="btn-grn btn-sm">▶️ Resume Auction</button>
 </div>
 
 <!-- HEADER -->
@@ -175,12 +211,12 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
       <div class="logo">CP</div>
       <div>
         <div class="b-title">Cricket Pro Live Auction</div>
-        <div class="b-sub">T20 • ODI • Test • 85+ Legends &amp; Stars • AI Robots</div>
+        <div class="b-sub">T20 • ODI • Test • 110+ Non-Pakistan Stars • Multi-Broker MQTT Mesh</div>
       </div>
     </div>
     <div class="h-right">
-      <button type="button" id="voiceBtn" class="pill" style="color:#fde047;border-color:rgba(250,204,21,.45)">🔊 Voice: ON</button>
-      <button type="button" id="syncBtn" class="pill"><span id="syncTxt">🟡 Local Ready</span></button>
+      <button type="button" id="voiceBtn" class="pill warn">🔊 Voice: ON</button>
+      <button type="button" id="connPill" class="pill warn">🟡 Connecting...</button>
       <div id="hdrRoom" class="hidden" style="display:flex;gap:6px;align-items:center;">
         <span id="hdrCode" class="code-b">CODE</span>
         <button type="button" id="hdrInvBtn" class="btn-gold btn-sm">Invite</button>
@@ -207,7 +243,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
     <!-- ACTIVE ROOMS -->
     <div class="card">
       <div class="sec-h">
-        <span>Live Active Rooms</span>
+        <span>Live Active Friend Rooms</span>
         <div style="display:flex;gap:6px;align-items:center;">
           <button type="button" id="refreshBtn" class="btn-slt btn-sm">Refresh</button>
           <span id="roomCnt" class="chip">0 Active</span>
@@ -215,7 +251,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
       </div>
       <div id="roomsGrid" class="rooms-g"></div>
       <div id="roomsEmpty" style="text-align:center;padding:12px;color:var(--mut);font-size:.83rem;">
-        No active rooms yet. Create a room below (opens in 0ms) — play solo vs 1–5 AI Robots or live with friends!
+        No active rooms discovered yet. Create a room below (0ms instant) — play solo vs 1–5 AI Robots or live with friends!
       </div>
     </div>
 
@@ -233,7 +269,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
         <div style="margin-top:10px;">
           <label style="font-size:.74rem;font-weight:700;color:#cbd5e1;">Match Format *</label>
           <div class="seg3">
-            <button type="button" class="seg-b fmt-b active" data-fmt="T20">⚡ T20 / IPL</button>
+            <button type="button" class="seg-b fmt-b active" data-fmt="T20">⚡ T20</button>
             <button type="button" class="seg-b fmt-b" data-fmt="ODI">🏏 ODI</button>
             <button type="button" class="seg-b fmt-b" data-fmt="TEST">🛡️ TEST</button>
           </div>
@@ -268,18 +304,33 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
         <div id="cErr" class="err-box hidden"></div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="button" id="createBtn" class="btn-gold" style="flex:1;min-width:190px;padding:12px;">Create Auction Room</button>
-          <button type="button" id="rstSeenBtn" class="btn-slt btn-sm">Reset Player History (<span id="seenCnt">0</span>)</button>
+          <button type="button" id="rstSeenBtn" class="btn-slt btn-sm">Reset Seen (<span id="seenCnt">0</span>)</button>
         </div>
       </div>
 
       <!-- JOIN ROOM -->
       <div class="card" id="joinCard">
-        <div class="sec-h"><span>Join Room</span><span class="tag t-grn">Player</span></div>
-        <div class="fld" style="margin-bottom:10px;"><label for="jName">Player Name *</label><input id="jName" type="text" placeholder="Enter your name" /></div>
-        <div class="fld" style="margin-bottom:10px;"><label for="jCode">5-Char Room Code *</label><input id="jCode" type="text" maxlength="6" placeholder="e.g., CRK8M" style="text-transform:uppercase;font-weight:800;letter-spacing:2px;" /></div>
+        <div class="sec-h"><span>Join Auction Room</span><span class="tag t-grn">Player</span></div>
+        <div class="fld" style="margin-bottom:10px;">
+          <label for="jCode">5-Char Room Code *</label>
+          <input id="jCode" type="text" maxlength="6" placeholder="e.g., CRK8M" style="text-transform:uppercase;font-weight:800;letter-spacing:2px;" />
+        </div>
+        <!-- PREVIEW FOR SHARED LINK / ENTERED CODE -->
+        <div id="jPreview" class="hidden" style="background:#070d1c;border:1px solid var(--bd2);border-radius:10px;padding:10px;margin-bottom:10px;">
+          <div id="jPrevTitle" style="font-size:.84rem;font-weight:800;color:var(--gold);">Room Found</div>
+          <div id="jPrevSub" style="font-size:.74rem;color:var(--mut);margin-top:2px;"></div>
+          <div id="jPrevPlayersWrap" class="hidden" style="margin-top:8px;">
+            <div style="font-size:.7rem;font-weight:800;color:#86efac;margin-bottom:5px;">ALREADY JOINED — 1-TAP REJOIN:</div>
+            <div id="jPrevPlayers" class="chips"></div>
+          </div>
+        </div>
+        <div class="fld" style="margin-bottom:10px;">
+          <label for="jName">Player Name *</label>
+          <input id="jName" type="text" placeholder="Enter your name" />
+        </div>
         <div id="jErr" class="err-box hidden" style="margin:0 0 10px;"></div>
         <button type="button" id="joinBtn" class="btn-grn btn-lg">Join Room</button>
-        <p style="font-size:.75rem;color:var(--mut);margin-top:10px;">Max 12 total participants. Rejoin anytime to keep your purse &amp; squad.</p>
+        <p style="font-size:.75rem;color:var(--mut);margin-top:10px;">Max 12 participants. Rejoin anytime to keep your purse &amp; squad.</p>
       </div>
     </div>
 
@@ -296,20 +347,20 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
 
   <!-- 2. LOBBY VIEW -->
   <section id="vLobby" class="hidden" style="max-width:860px;margin:0 auto;">
-    <!-- PROMINENT INVITE FRIENDS PANEL -->
     <div class="inv-panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
         <div>
-          <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--gold);">Invite Friends to Join Live</div>
-          <div style="display:flex;align-items:center;gap:10px;margin-top:3px;">
+          <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--gold);">Invite Friends — Live Multiplayer Room</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap;">
             <span id="lCode" class="inv-code-lg">CRK8M</span>
             <span id="lFmt" class="tag t-gold">T20</span>
             <span id="lMode" class="tag t-cyn">Fair AI</span>
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
           <button type="button" id="lCopyC" class="btn-slt btn-sm">📋 Copy Code</button>
           <button type="button" id="lCopyL" class="btn-gold btn-sm">🔗 Copy Invite Link</button>
+          <button type="button" id="lShare" class="btn-cyn btn-sm">📤 Share</button>
         </div>
       </div>
       <div id="lInvUrl" class="inv-url-box"></div>
@@ -360,16 +411,17 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
         <span id="aCode" class="code-b">CODE</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" id="pauseBtn" class="btn-amb btn-sm">⏸ Pause</button>
+        <button type="button" id="pauseBtn" class="btn-amb btn-sm">⏸️ Pause</button>
         <button type="button" id="aCopyC" class="btn-slt btn-sm">Copy Code</button>
         <button type="button" id="aCopyL" class="btn-gold btn-sm">Invite Link</button>
+        <button type="button" id="aShare" class="btn-cyn btn-sm">Share</button>
       </div>
     </div>
 
     <div class="auc-g">
       <div>
         <div class="card card-gold">
-          <!-- COOLDOWN STAGE (10s SOLD / 3s UNSOLD) -->
+          <!-- COOLDOWN STAGE (10s SOLD / 4s UNSOLD) -->
           <div id="cdStage" class="cd-box hidden">
             <span id="cdBadge" class="tag t-grn" style="font-size:.82rem;padding:5px 14px;margin-bottom:8px;">🔨 SOLD!</span>
             <div id="cdAva" class="ava" style="margin:0 auto 8px;"></div>
@@ -382,7 +434,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
             </div>
             <div id="cdTimerTxt" style="font-weight:900;color:var(--gold);margin-top:8px;">Next player in 10s...</div>
             <div class="timer-bar"><div id="cdBar" class="timer-fill" style="width:100%;"></div></div>
-            <div id="cdSkipWrap" class="hidden" style="margin-top:10px;"><button type="button" id="skipCdBtn" class="btn-slt btn-sm">Next Now →</button></div>
+            <div id="cdSkipWrap" class="hidden" style="margin-top:10px;"><button type="button" id="skipCdBtn" class="btn-slt btn-sm">Skip Wait → Next Player</button></div>
           </div>
 
           <!-- ACTIVE PLAYER STAGE -->
@@ -404,7 +456,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
                 <div class="stat-g">
                   <div class="sbox imp"><small id="sFmtLbl">T20 Impact</small><strong id="sRat">97</strong></div>
                   <div class="sbox"><small>Runs</small><strong id="sRuns">12886</strong></div>
-                  <div class="sbox"><small>Strike Rate</small><strong id="sSr">134.3</strong></div>
+                  <div class="sbox"><small id="sSrLbl">Strike Rate</small><strong id="sSr">134.3</strong></div>
                   <div class="sbox"><small>Wickets</small><strong id="sWkts">8</strong></div>
                 </div>
                 <div class="chips" style="margin-top:7px;" id="sMiniFmt"></div>
@@ -439,7 +491,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
             <div id="selfCtrl" class="hidden">
               <div class="bid-pair">
                 <button type="button" id="bidBtn" class="btn-gold btn-lg">BID</button>
-                <button type="button" id="leaveLotBtn" class="btn-red-s" style="padding:12px;">Leave It (Not Interested)</button>
+                <button type="button" id="leaveLotBtn" class="btn-red-s" style="padding:12px;">Leave It</button>
               </div>
               <div id="selfInfo" style="font-size:.77rem;color:var(--mut);text-align:center;"></div>
             </div>
@@ -467,10 +519,10 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
           <div class="sec-h" style="margin-bottom:8px;"><span>Live Strategy Chat (Telugu / English)</span></div>
           <div id="chatLog" class="chat-log"></div>
           <div class="q-bar">
-            <button type="button" class="q-btn" data-q="leave">Leave it</button>
-            <button type="button" class="q-btn" data-q="want">I want this player!</button>
-            <button type="button" class="q-btn" data-q="cap">Max ₹10 Cr</button>
-            <button type="button" class="q-btn" data-q="steal">Great steal!</button>
+            <button type="button" class="q-btn" data-q="leave">Naaku vaddu — Leave it</button>
+            <button type="button" class="q-btn" data-q="want">Ee player naaku kavali! 🔥</button>
+            <button type="button" class="q-btn" data-q="cap">Max ₹10 Cr varake</button>
+            <button type="button" class="q-btn" data-q="steal">Steal buy! 👏</button>
           </div>
           <div style="display:flex;gap:7px;">
             <input id="chatInp" type="text" placeholder="Type message..." />
@@ -549,6 +601,21 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
 
 </main>
 
+<!-- SERVER STATUS MODAL -->
+<div id="srvMod" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div>
+        <h3 style="font-size:1.05rem;font-weight:900;color:var(--gold);">Live Multi-Broker MQTT Mesh</h3>
+        <p style="font-size:.74rem;color:var(--mut);">Simultaneous sync across all 4 WSS servers + Local Bridge</p>
+      </div>
+      <button type="button" id="srvClose" class="btn-slt btn-sm">✕</button>
+    </div>
+    <div id="srvList"></div>
+    <button type="button" id="srvReconn" class="btn-gold" style="width:100%;margin-top:10px;">Reconnect All Servers</button>
+  </div>
+</div>
+
 <!-- ENTER / REJOIN MODAL -->
 <div id="enterMod" class="modal-bg hidden">
   <div class="modal">
@@ -565,7 +632,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
     </div>
     <div id="mPaneP">
       <div id="mExWrap" class="hidden" style="margin-bottom:12px;">
-        <div style="font-size:.72rem;font-weight:800;color:var(--gold);margin-bottom:6px;">ALREADY JOINED (TAP TO REJOIN)</div>
+        <div style="font-size:.72rem;font-weight:800;color:var(--gold);margin-bottom:6px;">ALREADY JOINED (1-TAP REJOIN)</div>
         <div id="mExList"></div>
       </div>
       <div style="display:flex;gap:7px;">
@@ -585,7 +652,7 @@ th{color:var(--gold);font-size:.72rem;text-transform:uppercase;background:#070d1
 <div id="delMod" class="modal-bg hidden">
   <div class="modal" style="max-width:360px;text-align:center;">
     <h3 style="color:#fca5a5;margin-bottom:8px;">Delete Room?</h3>
-    <p style="font-size:.82rem;color:var(--mut);margin-bottom:14px;">Removes this room from Active Rooms.</p>
+    <p style="font-size:.82rem;color:var(--mut);margin-bottom:14px;">Removes this room from Active Rooms for everyone.</p>
     <div style="display:flex;gap:8px;">
       <button type="button" id="delCancel" class="btn-slt" style="flex:1;">Cancel</button>
       <button type="button" id="delOk" class="btn-red" style="flex:1;">Delete</button>
@@ -598,24 +665,310 @@ document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
   // =========================================================================
-  // 1. SAFE HELPERS (NEVER CRASH IN IFRAMES / INCOGNITO / MOBILE WEBVIEWS)
+  // 1. SAFE STORAGE & DOM HELPERS
   // =========================================================================
-  const mem = {};
+  const memStore = {};
   function sGet(k, fb) {
     try { const v = window.localStorage.getItem(k); return v === null ? fb : JSON.parse(v); }
-    catch (e) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : fb; }
+    catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : fb; }
   }
-  function sSet(k, v) { mem[k] = v; try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function sRem(k) { delete mem[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
-  function uid(p) { return (p || "U") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8); }
+  function sSet(k, v) { memStore[k] = v; try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function sRem(k) { delete memStore[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+  function uid(p) { return (p || "U") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7); }
   function esc(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
   function $(id) { return document.getElementById(id); }
   function on(id, ev, fn) { const el = $(id); if (el) el.addEventListener(ev, fn); }
 
   // =========================================================================
-  // 2. VOICE & SFX ENGINE (UNLOCKED ON FIRST CLICK, SAFE TRY/CATCH)
+  // 2. SIMULTANEOUS MULTI-BROKER PURE-JS MQTT 3.1.1 OVER WSS MESH
   // =========================================================================
-  let voiceOn = true, actx = null, lastSpokenId = "";
+  const NS = "cricpro26v7";
+  const ROOMS_WILDCARD = NS + "/rooms/+";
+  const LB_TOPIC = NS + "/lb";
+  function roomSummaryTopic(c) { return NS + "/rooms/" + c; }
+  function roomStateTopic(c) { return NS + "/r/" + c + "/state"; }
+  function roomActTopic(c) { return NS + "/r/" + c + "/act"; }
+
+  const BROKERS = [
+    { id: "emqx",      name: "EMQX (8084)",        url: "wss://broker.emqx.io:8084/mqtt" },
+    { id: "hivemq",    name: "HiveMQ (8884)",      url: "wss://broker.hivemq.com:8884/mqtt" },
+    { id: "eclipse",   name: "Eclipse (Port 443)", url: "wss://mqtt.eclipseprojects.io:443/mqtt" },
+    { id: "mosquitto", name: "Mosquitto (8081)",   url: "wss://test.mosquitto.org:8081/mqtt" }
+  ];
+
+  const enc = new TextEncoder();
+  const dec = new TextDecoder("utf-8");
+
+  function randClientId() {
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let s = "cric";
+    for (let i = 0; i < 10; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s; // 14 chars <= 23
+  }
+
+  function encodeVarint(len) {
+    const out = [];
+    let x = len;
+    do {
+      let b = x % 128;
+      x = Math.floor(x / 128);
+      if (x > 0) b |= 0x80;
+      out.push(b);
+    } while (x > 0);
+    return out;
+  }
+
+  function decodeVarint(buf, offset) {
+    let mult = 1, val = 0, idx = offset;
+    for (let i = 0; i < 4; i++) {
+      if (idx >= buf.length) return null; // incomplete
+      const b = buf[idx++];
+      val += (b & 127) * mult;
+      if ((b & 128) === 0) return { val: val, next: idx };
+      mult *= 128;
+    }
+    return { val: -1, next: idx };
+  }
+
+  function utf8Field(str) {
+    const b = enc.encode(str);
+    const out = new Uint8Array(2 + b.length);
+    out[0] = (b.length >> 8) & 0xFF;
+    out[1] = b.length & 0xFF;
+    out.set(b, 2);
+    return out;
+  }
+
+  function concatU8(arrays) {
+    let total = 0;
+    for (let i = 0; i < arrays.length; i++) total += arrays[i].length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (let i = 0; i < arrays.length; i++) { out.set(arrays[i], off); off += arrays[i].length; }
+    return out;
+  }
+
+  function buildConnectPacket(clientId) {
+    const varHdr = new Uint8Array([
+      0x00, 0x04, 0x4D, 0x51, 0x54, 0x54, // "MQTT"
+      0x04,                               // Level 4 (3.1.1)
+      0x02,                               // CleanSession = 1
+      0x00, 0x1E                          // KeepAlive = 30s
+    ]);
+    const payload = utf8Field(clientId);
+    const remLen = encodeVarint(varHdr.length + payload.length);
+    return concatU8([new Uint8Array([0x10].concat(remLen)), varHdr, payload]);
+  }
+
+  let mqttPktId = 1;
+  function nextPktId() { mqttPktId = (mqttPktId % 65534) + 1; return mqttPktId; }
+
+  function buildSubscribePacket(topic) {
+    const pid = nextPktId();
+    const tField = utf8Field(topic);
+    const body = concatU8([new Uint8Array([(pid >> 8) & 0xFF, pid & 0xFF]), tField, new Uint8Array([0x00])]);
+    const remLen = encodeVarint(body.length);
+    return concatU8([new Uint8Array([0x82].concat(remLen)), body]);
+  }
+
+  function buildUnsubscribePacket(topic) {
+    const pid = nextPktId();
+    const tField = utf8Field(topic);
+    const body = concatU8([new Uint8Array([(pid >> 8) & 0xFF, pid & 0xFF]), tField]);
+    const remLen = encodeVarint(body.length);
+    return concatU8([new Uint8Array([0xA2].concat(remLen)), body]);
+  }
+
+  function buildPublishPacket(topic, payloadStr, retain) {
+    const tField = utf8Field(topic);
+    const pBytes = payloadStr ? enc.encode(payloadStr) : new Uint8Array(0);
+    const hdr = 0x30 | (retain ? 0x01 : 0x00); // QoS 0
+    const remLen = encodeVarint(tField.length + pBytes.length);
+    return concatU8([new Uint8Array([hdr].concat(remLen)), tField, pBytes]);
+  }
+
+  const activeTopics = new Set([ROOMS_WILDCARD, LB_TOPIC]);
+  const sockets = new Map(); // brokerId -> { cfg, ws, status, backoff, pingTimer, reconnTimer, recvBuf }
+  let bc = null;
+
+  try {
+    if (typeof window.BroadcastChannel !== "undefined") {
+      bc = new window.BroadcastChannel("cricpro_mp_v7");
+      bc.onmessage = function (ev) {
+        if (ev && ev.data && ev.data.topic) onMqttMessage(ev.data.topic, ev.data.payload);
+      };
+    }
+  } catch (e) { bc = null; }
+
+  function updateConnUI() {
+    let connected = 0, connecting = 0;
+    sockets.forEach(function (s) {
+      if (s.status === "connected") connected++;
+      else if (s.status === "connecting") connecting++;
+    });
+    const pill = $("connPill");
+    if (pill) {
+      if (connected > 0) {
+        pill.className = "pill live";
+        pill.textContent = "🟢 Live (" + connected + "/4 Servers)";
+      } else if (connecting > 0) {
+        pill.className = "pill warn";
+        pill.textContent = "🟡 Connecting...";
+      } else {
+        pill.className = "pill off";
+        pill.textContent = "🔴 Offline — Retry";
+      }
+    }
+    const srvList = $("srvList");
+    if (srvList && !$("srvMod").classList.contains("hidden")) {
+      srvList.innerHTML = BROKERS.map(function (b) {
+        const s = sockets.get(b.id);
+        const st = s ? s.status : "offline";
+        const badge = st === "connected" ? '<span class="tag t-grn">Connected</span>'
+          : st === "connecting" ? '<span class="tag t-gold">Connecting...</span>'
+          : '<span class="tag t-red">Disconnected</span>';
+        return '<div class="row-item"><div><strong>' + esc(b.name) + '</strong><div style="font-size:.7rem;color:var(--mut);">' + esc(b.url) + '</div></div>' + badge + '</div>';
+      }).join("");
+    }
+  }
+
+  function connectBroker(cfg, resetBackoff) {
+    let st = sockets.get(cfg.id);
+    if (!st) {
+      st = { cfg: cfg, ws: null, status: "offline", backoff: 2000, pingTimer: null, reconnTimer: null, recvBuf: new Uint8Array(0) };
+      sockets.set(cfg.id, st);
+    }
+    if (resetBackoff) st.backoff = 2000;
+    clearTimeout(st.reconnTimer);
+    clearInterval(st.pingTimer);
+    if (st.ws) { try { st.ws.onclose = null; st.ws.onerror = null; st.ws.close(); } catch (e) {} }
+
+    st.status = "connecting";
+    st.recvBuf = new Uint8Array(0);
+    updateConnUI();
+
+    let ws;
+    try {
+      ws = new WebSocket(cfg.url, ["mqtt"]);
+      ws.binaryType = "arraybuffer";
+    } catch (e) {
+      scheduleReconnect(st);
+      return;
+    }
+    st.ws = ws;
+
+    ws.onopen = function () {
+      try { ws.send(buildConnectPacket(randClientId())); } catch (e) {}
+    };
+
+    ws.onmessage = function (ev) {
+      if (!(ev.data instanceof ArrayBuffer)) return;
+      const chunk = new Uint8Array(ev.data);
+      st.recvBuf = concatU8([st.recvBuf, chunk]);
+
+      while (st.recvBuf.length >= 2) {
+        const hdr = st.recvBuf[0];
+        const vr = decodeVarint(st.recvBuf, 1);
+        if (!vr) break; // wait for more bytes
+        if (vr.val < 0) { st.recvBuf = new Uint8Array(0); break; }
+        const pktEnd = vr.next + vr.val;
+        if (st.recvBuf.length < pktEnd) break; // incomplete packet
+
+        const body = st.recvBuf.subarray(vr.next, pktEnd);
+        st.recvBuf = st.recvBuf.slice(pktEnd);
+
+        const pktType = hdr & 0xF0;
+        if (pktType === 0x20) {
+          // CONNACK
+          if (body.length >= 2 && body[1] === 0) {
+            st.status = "connected";
+            st.backoff = 2000;
+            updateConnUI();
+            activeTopics.forEach(function (t) {
+              try { ws.send(buildSubscribePacket(t)); } catch (e) {}
+            });
+            clearInterval(st.pingTimer);
+            st.pingTimer = setInterval(function () {
+              if (ws.readyState === WebSocket.OPEN) {
+                try { ws.send(new Uint8Array([0xC0, 0x00])); } catch (e) {}
+              }
+            }, 20000);
+            onBrokerConnected(st);
+          } else {
+            try { ws.close(); } catch (e) {}
+          }
+        } else if (pktType === 0x30) {
+          // PUBLISH
+          const qos = (hdr >> 1) & 0x03;
+          if (body.length >= 2) {
+            const tLen = (body[0] << 8) | body[1];
+            let pos = 2 + tLen;
+            if (pos <= body.length) {
+              const topic = dec.decode(body.subarray(2, pos));
+              if (qos > 0) pos += 2; // skip packetId
+              const payload = pos <= body.length ? dec.decode(body.subarray(pos)) : "";
+              onMqttMessage(topic, payload);
+            }
+          }
+        }
+      }
+    };
+
+    ws.onerror = function () { /* onclose handles reconnect */ };
+    ws.onclose = function () {
+      clearInterval(st.pingTimer);
+      st.status = "offline";
+      updateConnUI();
+      scheduleReconnect(st);
+    };
+  }
+
+  function scheduleReconnect(st) {
+    clearTimeout(st.reconnTimer);
+    const delay = st.backoff;
+    st.backoff = Math.min(15000, st.backoff * 2);
+    st.reconnTimer = setTimeout(function () { connectBroker(st.cfg, false); }, delay);
+  }
+
+  function meshSubscribe(topic) {
+    if (activeTopics.has(topic)) return;
+    activeTopics.add(topic);
+    const pkt = buildSubscribePacket(topic);
+    sockets.forEach(function (s) {
+      if (s.status === "connected" && s.ws && s.ws.readyState === WebSocket.OPEN) {
+        try { s.ws.send(pkt); } catch (e) {}
+      }
+    });
+  }
+
+  function meshUnsubscribe(topic) {
+    if (!activeTopics.has(topic)) return;
+    activeTopics.delete(topic);
+    const pkt = buildUnsubscribePacket(topic);
+    sockets.forEach(function (s) {
+      if (s.status === "connected" && s.ws && s.ws.readyState === WebSocket.OPEN) {
+        try { s.ws.send(pkt); } catch (e) {}
+      }
+    });
+  }
+
+  function meshPublish(topic, payloadStr, retain) {
+    const pkt = buildPublishPacket(topic, payloadStr, !!retain);
+    sockets.forEach(function (s) {
+      if (s.status === "connected" && s.ws && s.ws.readyState === WebSocket.OPEN) {
+        try { s.ws.send(pkt); } catch (e) {}
+      }
+    });
+    // Local BroadcastChannel bridge
+    try { if (bc) bc.postMessage({ topic: topic, payload: payloadStr }); } catch (e) {}
+    // localStorage bridge fallback
+    try { window.localStorage.setItem("cricpro_mp_v7_bus", JSON.stringify({ topic: topic, payload: payloadStr, ts: Date.now() })); } catch (e) {}
+  }
+
+  // =========================================================================
+  // 3. VOICE & SFX ENGINE
+  // =========================================================================
+  let voiceOn = true, actx = null, lastSpokenKey = "";
   function unlockAudio() {
     try {
       const C = window.AudioContext || window.webkitAudioContext;
@@ -662,101 +1015,13 @@ document.addEventListener("DOMContentLoaded", function () {
   function announceLot(pl, isUns) {
     if (!pl) return;
     const key = pl.id + (isUns ? "_u" : "_m");
-    if (lastSpokenId === key) return;
-    lastSpokenId = key;
-    speak(pl.name + ", base price " + moneySpoken(pl.basePrice) + ", auction starts!");
+    if (lastSpokenKey === key) return;
+    lastSpokenKey = key;
+    speak(pl.name + ", Base Price " + moneySpoken(pl.basePrice) + ", Auction Start!");
   }
 
   // =========================================================================
-  // 3. ZERO-BLOCKING MULTIPLAYER SYNC (ntfy.sh NO-PREFLIGHT + BroadcastChannel)
-  // =========================================================================
-  const NTFY = "https://ntfy.sh/";
-  const DIR_T = "cricpro_v7_lobby_dir";
-  function roomTopic(code) { return "cricpro_v7_room_" + code; }
-
-  let bc = null, liveOnline = false;
-  const esMap = new Map(), sseOpen = new Set(), seenEnv = new Set();
-
-  try {
-    if (typeof window.BroadcastChannel !== "undefined") {
-      bc = new window.BroadcastChannel("cricpro_v7_bc");
-      bc.onmessage = function (e) { if (e && typeof e.data === "string") handleEnv(e.data); };
-    }
-  } catch (e) { bc = null; }
-
-  function setSyncUI() {
-    const b = $("syncBtn"), t = $("syncTxt");
-    if (!b || !t) return;
-    b.classList.toggle("live", liveOnline);
-    t.textContent = liveOnline ? "🟢 Live Sync" : "🟡 Local Ready";
-  }
-
-  function seenMark(id) {
-    if (!id) return false;
-    if (seenEnv.has(id)) return true;
-    seenEnv.add(id);
-    if (seenEnv.size > 600) {
-      const keep = Array.from(seenEnv).slice(-300);
-      seenEnv.clear(); keep.forEach(function (x) { seenEnv.add(x); });
-    }
-    return false;
-  }
-
-  function pollTopic(topic) {
-    try {
-      fetch(NTFY + topic + "/json?poll=1&since=30m", { cache: "no-store" })
-        .then(function (r) { if (!r || !r.ok) return ""; liveOnline = true; setSyncUI(); return r.text(); })
-        .then(function (txt) {
-          if (!txt) return;
-          txt.split("\n").filter(Boolean).forEach(function (line) {
-            try {
-              const w = JSON.parse(line);
-              if (w && w.event === "message" && w.message && !seenMark("nt_" + w.id)) handleEnv(w.message);
-            } catch (e) {}
-          });
-        }).catch(function () {});
-    } catch (e) {}
-  }
-
-  function subTopic(topic) {
-    if (esMap.has(topic)) return;
-    pollTopic(topic);
-    try {
-      if (typeof window.EventSource === "undefined") return;
-      const es = new window.EventSource(NTFY + topic + "/sse?since=1m");
-      esMap.set(topic, es);
-      es.onopen = function () { liveOnline = true; sseOpen.add(topic); setSyncUI(); };
-      es.onmessage = function (ev) {
-        liveOnline = true; sseOpen.add(topic); setSyncUI();
-        try {
-          const w = JSON.parse(ev.data);
-          if (w && w.event === "message" && w.message && !seenMark("nt_" + w.id)) handleEnv(w.message);
-        } catch (e) {}
-      };
-      es.onerror = function () { sseOpen.delete(topic); };
-    } catch (e) {}
-  }
-
-  function unsubTopic(topic) {
-    sseOpen.delete(topic);
-    try { const es = esMap.get(topic); if (es) { es.close(); esMap.delete(topic); } } catch (e) {}
-  }
-
-  // Plain text/plain POST with NO custom headers => zero CORS preflight!
-  function postTopic(topic, obj) {
-    try {
-      const str = JSON.stringify(obj);
-      seenMark(obj.eid);
-      try { if (bc) bc.postMessage(str); } catch (e) {}
-      try { window.localStorage.setItem("cricpro_v7_bus", str); } catch (e) {}
-      fetch(NTFY + topic, { method: "POST", body: str, keepalive: true })
-        .then(function (r) { if (r && r.ok && !liveOnline) { liveOnline = true; setSyncUI(); } })
-        .catch(function () {});
-    } catch (e) {}
-  }
-
-  // =========================================================================
-  // 4. COMPACT 85 NON-PAKISTAN PLAYER DATABASE + UNLIMITED GENERATOR
+  // 4. 110 NON-PAKISTAN PLAYER DATABASE + UNLIMITED GENERATOR
   // =========================================================================
   const NATIONS = {
     IND: { n: "India", f: "🇮🇳", os: false, c1: "#1d4ed8", c2: "#0ea5e9" },
@@ -773,110 +1038,130 @@ document.addEventListener("DOMContentLoaded", function () {
   const ROLES = { BAT: "Batsman", BOWL: "Bowler", AR: "All-Rounder", WK: "Wicket-Keeper" };
   const ERAS = { L: "GOAT Legend", S: "Current Star", E: "Emerging" };
 
-  // [name, country, role, era, baseLakhs, t20Runs, t20SR, t20Wkts, odiRuns, odiSR, odiWkts, testRuns, testSR, testWkts, rating]
+  // [name, cc, role, era, baseL, t20R, t20SR, t20W, odiR, odiSR, odiW, testR, testSR, testW, rating]
   const RAW = [
-    // ~25 PAST GOAT LEGENDS
+    // GOAT LEGENDS & PAST GREATS (38)
     ["Sachin Tendulkar","IND","BAT","L",200,2797,121.1,2,18426,86.2,154,15921,54.1,46,98],
+    ["Vivian Richards","WI","BAT","L",200,3100,148.0,25,6721,90.2,118,8540,69.4,32,99],
     ["Brian Lara","WI","BAT","L",200,2100,126.0,0,10405,79.5,4,11953,60.5,0,97],
+    ["Ricky Ponting","AUS","BAT","L",200,1800,124.0,0,13704,80.4,3,13378,58.7,5,97],
+    ["Shane Warne","AUS","BOWL","L",200,340,7.2,70,1018,4.2,293,3154,2.6,708,98],
+    ["Muttiah Muralitharan","SL","BOWL","L",200,120,6.4,179,674,3.9,534,1261,2.5,800,98],
+    ["Jacques Kallis","SA","AR","L",200,4241,119.8,114,11579,72.9,273,13289,46.0,292,98],
     ["AB de Villiers","SA","WK","L",200,9424,150.1,0,9577,101.1,7,8765,54.5,2,99],
     ["Chris Gayle","WI","BAT","L",200,14562,144.8,83,10480,87.2,167,7214,60.3,73,97],
-    ["Shane Warne","AUS","BOWL","L",200,340,106.0,70,1018,72.0,293,3154,57.7,708,98],
-    ["Muttiah Muralitharan","SL","BOWL","L",200,120,95.0,179,674,77.5,534,1261,69.7,800,98],
-    ["Ricky Ponting","AUS","BAT","L",200,1800,124.0,0,13704,80.4,3,13378,58.7,5,97],
+    ["Lasith Malinga","SL","BOWL","L",200,140,7.1,390,567,5.3,338,275,3.8,101,96],
+    ["Glenn McGrath","AUS","BOWL","L",200,90,6.8,19,115,3.9,381,641,2.5,563,98],
     ["Adam Gilchrist","AUS","WK","L",200,2622,140.4,0,9619,96.9,0,5570,82.0,0,96],
-    ["Jacques Kallis","SA","AR","L",200,4241,119.8,114,11579,72.9,273,13289,46.0,292,98],
-    ["Brett Lee","AUS","BOWL","L",200,410,125.0,106,1176,83.5,380,1451,60.1,310,94],
-    ["Glenn McGrath","AUS","BOWL","L",200,90,90.0,19,115,48.9,381,641,38.0,563,98],
-    ["Lasith Malinga","SL","BOWL","L",200,140,102.0,390,567,74.5,338,275,65.2,101,96],
+    ["Kumar Sangakkara","SL","WK","L",200,6281,126.9,0,14234,78.9,0,12400,54.2,0,96],
+    ["Brett Lee","AUS","BOWL","L",200,410,7.5,106,1176,4.8,380,1451,3.5,310,94],
+    ["Dale Steyn","SA","BOWL","L",200,280,6.9,263,365,4.9,196,1251,3.2,439,97],
     ["Yuvraj Singh","IND","AR","L",200,4857,128.9,80,8701,87.7,111,1900,58.0,9,95],
     ["Suresh Raina","IND","BAT","L",150,8654,137.5,54,5615,93.5,36,768,53.2,13,93],
-    ["Dale Steyn","SA","BOWL","L",200,280,115.0,263,365,71.0,196,1251,48.5,439,97],
-    ["Kumar Sangakkara","SL","WK","L",200,6281,126.9,0,14234,78.9,0,12400,54.2,0,96],
-    ["Mahela Jayawardene","SL","BAT","L",150,5274,127.8,2,12650,78.9,8,11814,51.4,6,94],
     ["Virender Sehwag","IND","BAT","L",200,4053,147.8,22,8273,104.3,96,8586,82.2,40,95],
-    ["Zaheer Khan","IND","BOWL","L",150,190,105.0,139,792,73.4,282,1231,50.1,311,93],
-    ["Harbhajan Singh","IND","BOWL","L",150,1290,128.0,235,1237,81.2,269,2225,62.3,417,92],
     ["Gautam Gambhir","IND","BAT","L",150,6402,123.7,0,5238,85.2,0,4154,51.5,0,91],
-    ["Matthew Hayden","AUS","BAT","L",150,1750,137.5,0,6133,78.9,0,8625,60.1,0,94],
-    ["Anil Kumble","IND","BOWL","L",200,150,92.0,57,938,61.0,337,2506,43.2,619,96],
+    ["Anil Kumble","IND","BOWL","L",200,150,6.6,57,938,4.3,337,2506,2.7,619,96],
+    ["Zaheer Khan","IND","BOWL","L",150,190,7.5,139,792,4.9,282,1231,3.3,311,93],
+    ["Harbhajan Singh","IND","BOWL","L",150,1290,7.1,235,1237,4.3,269,2225,2.8,417,92],
     ["Kapil Dev","IND","AR","L",200,2400,134.0,95,3783,95.1,253,5248,62.0,434,96],
-    ["Vivian Richards","WI","BAT","L",200,3100,148.0,25,6721,90.2,118,8540,69.4,32,99],
+    ["Sunil Gavaskar","IND","BAT","L",200,1200,112.0,0,3092,62.3,1,10122,42.5,1,96],
+    ["Rahul Dravid","IND","BAT","L",200,2385,115.0,0,10889,71.2,4,13288,42.5,1,96],
+    ["VVS Laxman","IND","BAT","L",150,1100,114.0,0,2338,71.2,0,8781,49.4,2,93],
+    ["Shane Watson","AUS","AR","L",200,8821,138.4,216,5757,90.4,168,3731,49.8,75,95],
+    ["Matthew Hayden","AUS","BAT","L",150,1750,137.5,0,6133,78.9,0,8625,60.1,0,94],
+    ["Brendon McCullum","NZ","WK","L",200,9922,136.5,0,6083,96.4,0,6453,64.6,1,94],
+    ["Kevin Pietersen","ENG","BAT","L",150,5695,137.1,32,4440,86.6,7,8181,61.7,10,94],
+    ["Courtney Walsh","WI","BOWL","L",200,80,6.9,40,321,3.8,227,936,2.5,519,96],
+    ["Curtly Ambrose","WI","BOWL","L",200,70,6.5,35,639,3.5,225,1439,2.3,405,97],
+    ["Mitchell Johnson","AUS","BOWL","L",150,540,7.8,145,951,4.8,239,2065,3.3,313,94],
+    ["Michael Hussey","AUS","BAT","L",150,4514,122.0,0,5442,87.2,2,6235,49.8,7,94],
+    ["Mahela Jayawardene","SL","BAT","L",150,5274,127.8,2,12650,78.9,8,11814,51.4,6,94],
+    ["Sanath Jayasuriya","SL","AR","L",200,2655,143.0,78,13430,91.2,323,6973,65.2,98,96],
+    ["Shaun Pollock","SA","AR","L",200,890,122.0,62,3519,86.7,393,3781,52.0,421,95],
+    ["Graeme Smith","SA","BAT","L",150,2100,120.0,0,6989,80.8,18,9265,59.7,8,93],
 
-    // ~40 CURRENT INTERNATIONAL & IPL STARS
+    // CURRENT INTERNATIONAL & IPL STARS (48)
     ["Virat Kohli","IND","BAT","S",200,12886,134.3,8,13906,93.5,5,9040,55.8,0,98],
     ["Rohit Sharma","IND","BAT","S",200,11830,134.7,29,10866,92.4,9,4270,57.1,2,96],
     ["MS Dhoni","IND","WK","S",200,7432,135.9,0,10773,87.6,1,4876,59.1,0,95],
-    ["Jasprit Bumrah","IND","BOWL","S",200,120,98.0,295,91,62.0,149,300,42.0,205,99],
+    ["Jasprit Bumrah","IND","BOWL","S",200,120,6.9,295,91,4.6,149,300,2.7,205,99],
     ["Hardik Pandya","IND","AR","S",200,5102,142.3,182,1769,110.3,84,532,73.9,17,94],
     ["Suryakumar Yadav","IND","BAT","S",200,7879,152.8,6,773,105.0,0,8,40.0,0,95],
+    ["Ravindra Jadeja","IND","AR","S",200,3675,128.4,225,2756,85.1,220,3235,57.8,319,95],
     ["Rishabh Pant","IND","WK","S",200,5022,145.1,0,871,106.2,0,2693,73.6,0,94],
     ["Shubman Gill","IND","BAT","S",200,4390,137.4,0,2328,101.7,0,1800,59.5,0,93],
     ["KL Rahul","IND","WK","S",200,7586,136.1,0,2851,87.5,0,2981,52.8,0,92],
-    ["Ravindra Jadeja","IND","AR","S",200,3675,128.4,225,2756,85.1,220,3235,57.8,319,95],
     ["Yashasvi Jaiswal","IND","BAT","S",150,2990,151.9,0,620,96.0,0,1407,69.5,0,92],
-    ["Sanju Samson","IND","WK","S",150,7038,136.8,0,510,99.6,0,420,58.0,0,91],
     ["Shreyas Iyer","IND","BAT","S",150,5641,132.4,0,2421,101.0,0,811,63.0,0,90],
-    ["Rinku Singh","IND","BAT","S",100,2839,147.8,0,210,102.0,0,3173,68.0,0,89],
-    ["Arshdeep Singh","IND","BOWL","S",150,85,90.0,195,40,65.0,12,70,45.0,0,92],
-    ["Mohammed Siraj","IND","BOWL","S",150,140,95.0,165,55,58.0,71,115,44.0,98,90],
-    ["Mohammed Shami","IND","BOWL","S",200,110,95.0,190,220,76.0,195,750,52.0,229,94],
-    ["Kuldeep Yadav","IND","BOWL","S",150,210,92.0,198,190,64.0,172,199,40.0,56,92],
-    ["Yuzvendra Chahal","IND","BOWL","S",150,95,88.0,364,77,55.0,121,120,42.0,0,91],
+    ["Sanju Samson","IND","WK","S",150,7038,136.8,0,510,99.6,0,420,58.0,0,91],
+    ["Mohammed Siraj","IND","BOWL","S",150,140,8.2,165,55,5.1,71,115,3.5,98,90],
+    ["Arshdeep Singh","IND","BOWL","S",150,85,8.3,195,40,5.2,12,70,3.4,0,92],
+    ["Kuldeep Yadav","IND","BOWL","S",150,210,7.5,198,190,4.9,172,199,3.5,56,92],
     ["Axar Patel","IND","AR","S",150,2915,130.5,220,568,101.8,64,646,54.2,55,91],
-    ["Pat Cummins","AUS","BOWL","S",200,750,132.0,155,470,74.0,141,1310,49.0,294,95],
+    ["Mohammed Shami","IND","BOWL","S",200,110,8.1,190,220,5.5,195,750,3.3,229,94],
+    ["Yuzvendra Chahal","IND","BOWL","S",150,95,7.7,364,77,5.2,121,120,3.6,0,91],
+    ["Ishan Kishan","IND","WK","S",150,4890,136.2,0,933,102.2,0,78,56.0,0,88],
+    ["Pat Cummins","AUS","BOWL","S",200,750,8.1,155,470,5.2,141,1310,2.9,294,95],
     ["Travis Head","AUS","BAT","S",200,3821,148.6,22,2645,104.2,24,3173,65.2,12,95],
-    ["Mitchell Starc","AUS","BOWL","S",200,190,110.0,205,570,82.0,244,2180,55.0,376,95],
+    ["Mitchell Starc","AUS","BOWL","S",200,190,8.0,205,570,5.2,244,2180,3.4,376,95],
+    ["Josh Hazlewood","AUS","BOWL","S",200,70,7.6,145,125,4.7,138,490,2.7,279,94],
     ["Glenn Maxwell","AUS","AR","S",200,9985,154.2,165,3951,126.7,71,339,65.0,8,93],
-    ["Josh Hazlewood","AUS","BOWL","S",200,70,88.0,145,125,66.0,138,490,41.0,279,94],
     ["Steve Smith","AUS","BAT","S",200,5486,127.6,52,5583,87.4,28,9685,53.6,19,95],
     ["David Warner","AUS","BAT","S",150,12411,140.4,0,6932,97.2,0,8786,70.2,4,94],
     ["Jos Buttler","ENG","WK","S",200,11805,144.9,0,5022,117.1,0,2907,55.5,0,95],
     ["Ben Stokes","ENG","AR","S",200,3375,134.5,95,3463,95.7,74,6508,58.9,207,94],
-    ["Jofra Archer","ENG","BOWL","S",200,480,126.0,195,75,78.0,47,155,48.0,42,91],
-    ["Sam Curran","ENG","AR","S",150,3610,135.2,235,512,91.0,33,815,52.0,47,89],
+    ["Joe Root","ENG","BAT","S",200,2083,126.5,24,6522,86.8,27,12754,57.1,71,96],
+    ["Jofra Archer","ENG","BOWL","S",200,480,7.7,195,75,4.8,47,155,3.0,42,91],
     ["Phil Salt","ENG","WK","S",150,6210,154.6,0,840,122.4,0,0,0,0,90],
-    ["Rashid Khan","AFG","BOWL","S",200,2320,147.0,615,1322,106.0,190,150,55.0,34,97],
-    ["Noor Ahmad","AFG","BOWL","S",100,90,105.0,145,45,70.0,12,20,40.0,0,88],
+    ["Sam Curran","ENG","AR","S",150,3610,135.2,235,512,91.0,33,815,52.0,47,89],
+    ["Rashid Khan","AFG","BOWL","S",200,2320,6.5,615,1322,4.2,190,150,3.2,34,97],
     ["Heinrich Klaasen","SA","WK","S",200,4792,151.3,0,1723,117.0,0,104,56.0,0,95],
-    ["Kagiso Rabada","SA","BOWL","S",200,310,108.0,260,365,78.0,157,955,51.0,313,94],
+    ["Kagiso Rabada","SA","BOWL","S",200,310,8.1,260,365,5.0,157,955,3.3,313,94],
     ["Quinton de Kock","SA","WK","S",150,10344,137.9,0,6770,96.6,0,3300,70.9,0,92],
     ["David Miller","SA","BAT","S",150,10540,138.4,0,4458,103.2,0,0,0,0,91],
-    ["Trent Boult","NZ","BOWL","S",200,180,104.0,275,215,72.0,211,759,53.0,317,94],
+    ["Trent Boult","NZ","BOWL","S",200,180,7.9,275,215,4.9,211,759,3.0,317,94],
     ["Kane Williamson","NZ","BAT","S",200,6352,123.5,39,6810,81.4,37,8881,51.4,30,95],
-    ["Rachin Ravindra","NZ","AR","S",150,1210,136.4,24,950,106.5,18,890,58.2,10,90],
+    ["Mitchell Santner","NZ","AR","S",150,2150,125.0,210,1380,89.0,108,820,45.0,74,89],
     ["Andre Russell","WI","AR","S",200,8768,168.4,462,1034,130.2,70,2,50.0,1,95],
     ["Sunil Narine","WI","AR","S",200,4189,150.2,568,363,89.0,92,40,42.0,21,95],
     ["Nicholas Pooran","WI","WK","S",200,8210,149.2,0,1983,99.1,0,410,58.0,0,94],
-    ["Matheesha Pathirana","SL","BOWL","S",150,40,85.0,118,15,60.0,17,10,35.0,0,90],
+    ["Shakib Al Hasan","BAN","AR","S",150,7438,124.2,492,7570,82.8,317,4609,61.8,246,93],
     ["Wanindu Hasaranga","SL","AR","S",150,2010,139.0,278,910,109.0,91,196,58.0,4,91],
+    ["Matheesha Pathirana","SL","BOWL","S",150,40,7.8,118,15,5.6,17,10,3.9,0,90],
+    ["Devon Conway","NZ","WK","S",150,5820,131.0,0,1150,87.5,0,1680,52.0,0,89],
 
-    // ~20 EMERGING / YOUNG & DOMESTIC PLAYERS
-    ["Abhishek Sharma","IND","AR","E",100,2910,156.4,38,260,105.0,6,1070,61.0,12,89],
+    // EMERGING & DOMESTIC PLAYERS (24)
+    ["Rinku Singh","IND","BAT","E",100,2839,147.8,0,210,102.0,0,3173,68.0,0,89],
     ["Tilak Varma","IND","BAT","E",100,2640,145.6,8,180,94.0,0,1200,62.0,2,89],
+    ["Abhishek Sharma","IND","AR","E",100,2910,156.4,38,260,105.0,6,1070,61.0,12,89],
     ["Nitish Kumar Reddy","IND","AR","E",75,640,141.2,14,140,95.0,4,780,64.0,18,87],
-    ["Mayank Yadav","IND","BOWL","E",75,15,85.0,28,10,60.0,0,45,42.0,0,88],
-    ["Harshit Rana","IND","BOWL","E",75,45,112.0,42,20,75.0,4,410,58.0,10,87],
-    ["Riyan Parag","IND","AR","E",100,2616,141.7,44,115,92.0,3,1798,66.0,50,87],
-    ["Sai Sudharsan","IND","BAT","E",100,1510,138.9,0,240,93.0,0,1650,55.0,0,88],
     ["Dhruv Jurel","IND","WK","E",75,610,145.2,0,110,94.0,0,1050,59.0,0,86],
+    ["Harshit Rana","IND","BOWL","E",75,45,8.6,42,20,5.5,4,410,3.6,10,87],
+    ["Mayank Yadav","IND","BOWL","E",75,15,7.4,28,10,5.0,0,45,3.4,0,88],
+    ["Sai Sudharsan","IND","BAT","E",100,1510,138.9,0,240,93.0,0,1650,55.0,0,88],
+    ["Riyan Parag","IND","AR","E",100,2616,141.7,44,115,92.0,3,1798,66.0,50,87],
+    ["Rajat Patidar","IND","BAT","E",100,2190,154.5,0,120,95.0,0,4200,56.0,0,88],
+    ["Shivam Dube","IND","AR","E",150,2890,145.8,48,180,101.0,5,1480,62.0,42,89],
+    ["Mukesh Kumar","IND","BOWL","E",75,20,8.5,58,15,5.3,12,180,3.2,14,84],
+    ["Varun Chakaravarthy","IND","BOWL","E",150,55,7.3,125,20,4.8,8,40,3.4,0,90],
+    ["Rachin Ravindra","NZ","AR","E",150,1210,136.4,24,950,106.5,18,890,58.2,10,90],
+    ["Jake Fraser-McGurk","AUS","BAT","E",75,1120,162.5,0,145,112.0,0,550,65.0,0,86],
+    ["Tristan Stubbs","SA","WK","E",100,2310,152.0,6,340,104.0,0,410,55.0,0,88],
+    ["Gerald Coetzee","SA","BOWL","E",100,180,8.4,82,110,5.6,31,120,3.6,12,86],
+    ["Noor Ahmad","AFG","BOWL","E",100,90,7.2,145,45,4.9,12,20,3.4,0,88],
+    ["Dewald Brevis","SA","BAT","E",75,1680,146.5,10,210,98.0,0,620,64.0,0,85],
     ["Prabhsimran Singh","IND","WK","E",75,1890,144.8,0,180,98.0,0,820,62.0,0,84],
     ["Ashutosh Sharma","IND","BAT","E",50,620,168.5,0,95,112.0,0,280,64.0,0,84],
     ["Shashank Singh","IND","BAT","E",75,1140,154.2,12,160,101.0,4,540,59.0,6,86],
     ["Nehal Wadhera","IND","BAT","E",50,740,142.0,0,110,95.0,0,620,57.0,0,83],
-    ["Angkrish Raghuvanshi","IND","BAT","E",50,480,149.5,0,90,98.0,0,210,58.0,0,82],
-    ["Vaibhav Suryavanshi","IND","BAT","E",30,360,166.0,0,110,115.0,0,190,72.0,0,82],
-    ["Ayush Mhatre","IND","BAT","E",30,410,148.0,0,140,102.0,0,460,64.0,0,81],
-    ["Priyansh Arya","IND","BAT","E",30,540,164.2,0,80,110.0,0,120,65.0,0,82],
-    ["Digvesh Rathi","IND","BOWL","E",30,25,95.0,32,10,60.0,0,20,40.0,0,82],
-    ["Vignesh Puthur","IND","BOWL","E",30,18,88.0,24,10,55.0,0,15,38.0,0,81],
-    ["Vipraj Nigam","IND","AR","E",30,240,152.0,29,60,96.0,5,110,55.0,8,82],
-    ["Jake Fraser-McGurk","AUS","BAT","E",75,1120,162.5,0,145,112.0,0,550,65.0,0,86]
+    ["Vaibhav Suryavanshi","IND","BAT","E",30,360,166.0,0,110,115.0,0,190,72.0,0,82]
   ];
 
   function makePlayer(r, idx) {
     const nat = NATIONS[r[1]] || NATIONS.IND;
     const baseRat = r[14] || 82;
-    const t20Rat = Math.min(99, Math.max(65, baseRat + (r[6] > 142 || r[7] > 180 ? 2 : r[5] < 1000 && r[7] < 40 ? -4 : 0)));
+    const isBowl = r[2] === "BOWL";
+    const t20Rat = Math.min(99, Math.max(65, baseRat + ((!isBowl && r[6] > 142) || r[7] > 180 ? 2 : r[5] < 1000 && r[7] < 40 ? -4 : 0)));
     const odiRat = Math.min(99, Math.max(65, baseRat + (r[8] > 5000 || r[10] > 150 ? 2 : r[8] < 500 && r[10] < 20 ? -5 : 0)));
     const testRat = Math.min(99, Math.max(60, baseRat + (r[11] > 4000 || r[13] > 200 ? 3 : r[11] < 300 && r[13] < 15 ? -10 : 0)));
     return {
@@ -927,20 +1212,26 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 5. STATE & UTILITY HELPERS
+  // 5. APPLICATION STATE & HELPERS
   // =========================================================================
-  const K_BID = "cricpro_v7_bid", K_SES = "cricpro_v7_ses", K_SEEN = "cricpro_v7_seen", K_OWN = "cricpro_v7_own", K_LB = "cricpro_v7_lb";
+  const K_BID = "cricpro_bid_v7", K_SES = "cricpro_ses_v7", K_SEEN = "cricpro_seen_v7", K_OWN = "cricpro_own_v7", K_LB = "cricpro_lb_v7";
   let myBid = sGet(K_BID, null);
   if (!myBid) { myBid = uid("B"); sSet(K_BID, myBid); }
 
   let cFmt = "T20", cBots = 0, cMode = "fair_ai";
   let roomCode = null, myRole = null, myPid = null, R = null;
-  let roomsMap = new Map();
+  let localSyncAt = Date.now();
+  let roomsMap = new Map(); // code -> compact summary or full state
+  let previewRoomCode = null, previewState = null;
   let lbData = sGet(K_LB, []);
   if (!Array.isArray(lbData)) lbData = [];
   let hLbMode = "daily", rLbMode = "daily", localStep = "auto", mCode = null;
   let myP11 = { ids: new Set(), cap: null, vcap: null };
-  let hbInt = null, botTo = null, lastTickS = -1;
+
+  // Host dedup & timers
+  const processedAids = new Set();
+  const pendingClientActs = new Map(); // aid -> { code, act, tries, timer }
+  let botTo = null, lastTickS = -1;
 
   function fMoney(l) {
     const v = Math.max(0, Math.round(l));
@@ -981,6 +1272,14 @@ document.addEventListener("DOMContentLoaded", function () {
       toast(msg, "ok");
     } catch (e) { toast(txt, "wrn"); }
   }
+  function shareInvite(code) {
+    const url = invUrl(code);
+    if (navigator.share) {
+      navigator.share({ title: "Cricket Pro Live Auction", text: "Join my Live Cricket Auction! Room Code: " + code, url: url }).catch(function () {});
+    } else {
+      copyStr(url, "Invite link copied!");
+    }
+  }
 
   function shuffle(a) {
     const b = a.slice();
@@ -989,9 +1288,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function getSeen() { const a = sGet(K_SEEN, []); return Array.isArray(a) ? a : []; }
-  function addSeen(name) {
-    let a = getSeen().filter(function (x) { return x !== name; });
-    a.push(name);
+  function addSeen(id) {
+    let a = getSeen().filter(function (x) { return x !== id; });
+    a.push(id);
     if (a.length >= REAL_PLAYERS.length) a = [];
     sSet(K_SEEN, a);
     if ($("seenCnt")) $("seenCnt").textContent = a.length;
@@ -999,8 +1298,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function buildDeck() {
     const seen = new Set(getSeen());
-    const fresh = shuffle(REAL_PLAYERS.filter(function (p) { return !seen.has(p.name); }));
-    const old = shuffle(REAL_PLAYERS.filter(function (p) { return seen.has(p.name); }));
+    const fresh = shuffle(REAL_PLAYERS.filter(function (p) { return !seen.has(p.id); }));
+    const old = shuffle(REAL_PLAYERS.filter(function (p) { return seen.has(p.id); }));
     return fresh.concat(old).map(function (p) { return p.id; });
   }
 
@@ -1010,7 +1309,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const pid = st.deck.shift();
       if (!used.has(pid)) {
         const p = REAL_PLAYERS.find(function (x) { return x.id === pid; });
-        if (p) { used.add(p.id); st.usedIds = Array.from(used); addSeen(p.name); return JSON.parse(JSON.stringify(p)); }
+        if (p) { used.add(p.id); st.usedIds = Array.from(used); addSeen(p.id); return JSON.parse(JSON.stringify(p)); }
       }
     }
     const isIn = Math.random() < 0.65;
@@ -1020,7 +1319,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const rc = ["BAT","BOWL","AR","WK"][Math.floor(Math.random() * 4)];
     const base = [30, 50, 75, 100][Math.floor(Math.random() * 4)];
     const rat = 74 + Math.floor(Math.random() * 15);
-    const p = makePlayer([fn + " " + ln, cc, rc, "E", base, 800 + rat * 12, 136.4, rc === "BOWL" ? 45 : 8, 900 + rat * 14, 92.5, rc === "BOWL" ? 35 : 5, 700 + rat * 10, 54.2, rc === "BOWL" ? 40 : 4, rat], used.size + 300);
+    const p = makePlayer([fn + " " + ln, cc, rc, "E", base, 800 + rat * 12, rc === "BOWL" ? 7.8 : 136.4, rc === "BOWL" ? 45 : 8, 900 + rat * 14, rc === "BOWL" ? 5.2 : 92.5, rc === "BOWL" ? 35 : 5, 700 + rat * 10, rc === "BOWL" ? 3.3 : 54.2, rc === "BOWL" ? 40 : 4, rat], used.size + 400);
     p.id = uid("G"); used.add(p.id); st.usedIds = Array.from(used);
     return p;
   }
@@ -1045,122 +1344,264 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 6. SYNC ENVELOPE HANDLER
+  // 6. MULTIPLAYER SYNC PROTOCOL (RETAINED STATE, COMPACT SUMMARY, ACTION RETRY)
   // =========================================================================
-  function handleEnv(raw) {
-    let e = null;
-    try { e = JSON.parse(raw); } catch (err) { return; }
-    if (!e || !e.t || seenMark(e.eid)) return;
+  function buildSummary(st) {
+    return {
+      code: st.code, title: st.title, hostName: st.hostName, hostBid: st.hostBid,
+      fmt: st.fmt, bud: st.bud, phase: st.phase,
+      players: (st.teams || []).map(function (t) { return t.name; }),
+      ts: Date.now()
+    };
+  }
 
-    if (e.t === "st" && e.st && e.st.code) {
-      const st = e.st, prev = roomsMap.get(st.code);
-      if (!prev || (st.ver || 0) >= (prev.ver || 0)) roomsMap.set(st.code, st);
-      if (roomCode === st.code) {
-        const prevLot = R && R.cur ? R.cur.id : null, prevBid = R ? R.bid : 0, prevCd = R && R.cd ? R.cd.type : null;
-        if (myRole !== "host" || !R || (st.ver || 0) > (R.ver || 0)) {
-          R = st;
-          if (myRole === "host") sSet("cricpro_v7_rm_" + st.code, R);
-          if (myRole !== "host") {
-            if (st.cd && !prevCd) {
-              if (st.cd.type === "SOLD") { sfxSold(); speak("Sold to " + st.cd.win.replace("🤖 ", "") + " for " + moneySpoken(st.cd.pri) + "!"); }
-              else { sfxUnsold(); speak("Unsold!"); }
-            } else if (st.cur && st.cur.id !== prevLot && !st.cd && !st.paused) {
-              announceLot(st.cur, st.phase === "unsold");
-            } else if (st.bid > prevBid) sfxBid();
-          }
-          renderAll();
-        }
-      } else if (!roomCode) renderHome();
-    } else if (e.t === "del" && e.code) {
-      roomsMap.delete(e.code);
-      if (roomCode === e.code) { toast("Room closed by Host.", "wrn"); goHome(); }
-      else if (!roomCode) renderHome();
-    } else if (e.t === "cmd" && e.code && e.cmd) {
-      if (myRole === "host" && roomCode === e.code && R) runHostCmd(e.cmd);
-    } else if (e.t === "lb" && Array.isArray(e.data)) {
-      const m = new Map();
-      lbData.concat(e.data).forEach(function (x) { if (x && x.id) m.set(x.id, x); });
-      lbData = Array.from(m.values()).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 100);
-      sSet(K_LB, lbData);
-      renderLbs();
+  function publishHostState(alsoSummary) {
+    if (myRole !== "host" || !R || !roomCode) return;
+    R.rev = (R.rev || 0) + 1;
+    R.ts = Date.now();
+    // Keep state compact (< 8KB)
+    if (R.chat && R.chat.length > 40) R.chat = R.chat.slice(-40);
+    if (R.logs && R.logs.length > 25) R.logs = R.logs.slice(-25);
+    localSyncAt = Date.now();
+    sSet("cricpro_rm_v7_" + roomCode, R);
+    roomsMap.set(roomCode, buildSummary(R));
+    renderAll();
+    meshPublish(roomStateTopic(roomCode), JSON.stringify(R), true);
+    if (alsoSummary) {
+      meshPublish(roomSummaryTopic(roomCode), JSON.stringify(buildSummary(R)), true);
     }
   }
 
-  function pubState(toDir) {
-    if (myRole !== "host" || !R || !roomCode) return;
-    R.ver = (R.ver || 0) + 1; R.ts = Date.now();
-    sSet("cricpro_v7_rm_" + roomCode, R);
-    roomsMap.set(roomCode, R);
-    renderAll();
-    const env = { eid: uid("S"), t: "st", st: R };
-    postTopic(roomTopic(roomCode), env);
-    if (toDir) postTopic(DIR_T, env);
+  function onBrokerConnected(st) {
+    // Flush Host retained state & summary immediately when any broker connects
+    if (myRole === "host" && R && roomCode) {
+      try {
+        st.ws.send(buildPublishPacket(roomStateTopic(roomCode), JSON.stringify(R), true));
+        st.ws.send(buildPublishPacket(roomSummaryTopic(roomCode), JSON.stringify(buildSummary(R)), true));
+      } catch (e) {}
+    }
   }
 
-  function sendCmd(code, cmd) {
-    if (myRole === "host" && roomCode === code && R) { runHostCmd(cmd); return; }
-    postTopic(roomTopic(code), { eid: uid("C"), t: "cmd", code: code, cmd: cmd });
+  function sendAction(code, act) {
+    if (myRole === "host" && roomCode === code && R) {
+      runHostAction(act);
+      return;
+    }
+    const aid = uid("A");
+    const fullAct = Object.assign({ aid: aid }, act);
+    const topic = roomActTopic(code);
+    const payload = JSON.stringify(fullAct);
+    meshPublish(topic, payload, false);
+
+    // Retry every 1.2s up to 5 attempts until state.lastAids contains aid
+    let tries = 1;
+    const entry = {
+      code: code, aid: aid,
+      timer: setInterval(function () {
+        if (tries >= 5 || roomCode !== code) {
+          clearInterval(entry.timer);
+          pendingClientActs.delete(aid);
+          return;
+        }
+        tries++;
+        meshPublish(topic, payload, false);
+      }, 1200)
+    };
+    pendingClientActs.set(aid, entry);
+  }
+
+  function ackPendingActions(lastAids) {
+    if (!Array.isArray(lastAids) || !pendingClientActs.size) return;
+    lastAids.forEach(function (aid) {
+      const e = pendingClientActs.get(aid);
+      if (e) { clearInterval(e.timer); pendingClientActs.delete(aid); }
+    });
+  }
+
+  function onMqttMessage(topic, payload) {
+    // 1. Active Rooms Discovery
+    if (topic.indexOf(NS + "/rooms/") === 0) {
+      const code = topic.slice((NS + "/rooms/").length);
+      if (!payload) {
+        roomsMap.delete(code);
+        if (!roomCode) renderHome();
+        return;
+      }
+      try {
+        const sum = JSON.parse(payload);
+        if (sum && sum.code && (Date.now() - (sum.ts || 0)) < 3 * 3600 * 1000) {
+          roomsMap.set(sum.code, sum);
+          if (!roomCode) renderHome();
+        }
+      } catch (e) {}
+      return;
+    }
+
+    // 2. Leaderboard Sync
+    if (topic === LB_TOPIC && payload) {
+      try {
+        const inc = JSON.parse(payload);
+        if (Array.isArray(inc)) {
+          const m = new Map();
+          lbData.concat(inc).forEach(function (x) { if (x && x.id) m.set(x.id, x); });
+          lbData = Array.from(m.values()).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 100);
+          sSet(K_LB, lbData);
+          renderLbs();
+        }
+      } catch (e) {}
+      return;
+    }
+
+    // 3. Room Full State
+    if (topic.indexOf(NS + "/r/") === 0 && topic.endsWith("/state")) {
+      const code = topic.slice((NS + "/r/").length, -6);
+      if (!payload) {
+        roomsMap.delete(code);
+        if (roomCode === code && myRole !== "host") { toast("Room closed by Host.", "wrn"); goHome(); }
+        return;
+      }
+      let st = null;
+      try { st = JSON.parse(payload); } catch (e) { return; }
+      if (!st || !st.code) return;
+
+      // Update Join Card preview if watching this room
+      if (!roomCode && previewRoomCode === code) {
+        previewState = st;
+        renderJoinPreview();
+      }
+      // Update Enter Modal if open for this room
+      if (mCode === code && !$("enterMod").classList.contains("hidden")) {
+        previewState = st;
+        renderEnterModalBody(code, st);
+      }
+
+      if (roomCode !== code) return;
+      if (myRole === "host") return; // Host is authoritative
+
+      // Deduplication by monotonic rev
+      if (R && typeof st.rev === "number" && typeof R.rev === "number" && st.rev <= R.rev) return;
+
+      const prevLot = R && R.cur ? R.cur.id : null;
+      const prevBid = R ? R.bid : 0;
+      const prevCd = R && R.cd ? R.cd.type : null;
+
+      R = st;
+      localSyncAt = Date.now();
+      ackPendingActions(st.lastAids);
+
+      // Client audio/voice cues
+      if (st.cd && !prevCd) {
+        if (st.cd.type === "SOLD") { sfxSold(); speak("Sold to " + st.cd.win.replace("🤖 ", "") + " for " + moneySpoken(st.cd.pri) + "!"); }
+        else { sfxUnsold(); speak("Unsold!"); }
+      } else if (st.cur && st.cur.id !== prevLot && !st.cd && !st.paused) {
+        announceLot(st.cur, st.phase === "unsold");
+      } else if (st.bid > prevBid) {
+        sfxBid();
+      }
+
+      renderAll();
+      return;
+    }
+
+    // 4. Room Guest Actions (Host only)
+    if (topic.indexOf(NS + "/r/") === 0 && topic.endsWith("/act")) {
+      const code = topic.slice((NS + "/r/").length, -4);
+      if (myRole !== "host" || roomCode !== code || !R || !payload) return;
+      try {
+        const act = JSON.parse(payload);
+        if (act && act.t) runHostAction(act);
+      } catch (e) {}
+    }
   }
 
   // =========================================================================
-  // 7. HOST ENGINE, AI ROBOTS, PAUSE & 10s SOLD COOLDOWN
+  // 7. HOST ENGINE, AI ROBOTS, CLOCK-SKEW-FREE TIMERS & 10s COOLDOWN
   // =========================================================================
   function aiOn() { return !!R && (R.mode === "fair_ai" || !!R.aiAssist); }
   function addChat(who, txt, k) {
     if (!R) return;
     R.chat.push({ w: who, t: txt, k: k || "" });
-    if (R.chat.length > 60) R.chat = R.chat.slice(-60);
+    if (R.chat.length > 40) R.chat = R.chat.slice(-40);
   }
-  function resetTimer() {
+  function addLog(txt) {
     if (!R) return;
-    R.tEnd = aiOn() ? Date.now() + 12000 : null;
+    if (!R.logs) R.logs = [];
+    R.logs.push(txt);
+    if (R.logs.length > 25) R.logs = R.logs.slice(-25);
+  }
+
+  function currentTimerSec() {
+    if (!R) return 0;
+    if (!R.timerRunning || R.paused) return Math.max(0, R.timerSec || 0);
+    return Math.max(0, (R.timerSec || 0) - (Date.now() - localSyncAt) / 1000);
+  }
+
+  function setHostTimer(sec, running) {
+    if (!R) return;
+    R.timerSec = sec;
+    R.timerRunning = !!running;
+    localSyncAt = Date.now();
     lastTickS = -1;
   }
 
-  function runHostCmd(c) {
-    if (myRole !== "host" || !R) return;
-    if (c.t === "PING") { pubState(false); return; }
-    if (c.t === "JOIN") {
-      if (!R.teams.find(function (x) { return x.id === c.pid; }) && R.teams.length < 12) {
-        R.teams.push(makeTeam(c.pid, c.name || "Player", R.bud, false, null));
-        addChat("System", (c.name || "Player") + " joined the room!", "sys");
-        toast((c.name || "Player") + " joined!", "ok");
-      }
-      pubState(true); return;
+  function recordAid(aid) {
+    if (!aid) return true;
+    if (processedAids.has(aid)) return false;
+    processedAids.add(aid);
+    if (processedAids.size > 400) {
+      const keep = Array.from(processedAids).slice(-200);
+      processedAids.clear(); keep.forEach(function (x) { processedAids.add(x); });
     }
-    if (c.t === "CHAT") {
-      const tx = String(c.txt || "").trim().slice(0, 160);
-      if (tx) { addChat(c.who || "Player", tx, ""); pubState(false); }
+    if (!R.lastAids) R.lastAids = [];
+    R.lastAids.push(aid);
+    if (R.lastAids.length > 20) R.lastAids = R.lastAids.slice(-20);
+    return true;
+  }
+
+  function runHostAction(act) {
+    if (myRole !== "host" || !R) return;
+    if (act.aid && !recordAid(act.aid)) return;
+
+    if (act.t === "REQ_STATE") { publishHostState(false); return; }
+    if (act.t === "JOIN") {
+      if (!R.teams.find(function (x) { return x.id === act.pid; }) && R.teams.length < 12) {
+        R.teams.push(makeTeam(act.pid, act.name || "Player", R.bud, false, null));
+        addChat("System", (act.name || "Player") + " joined the room!", "sys");
+        toast((act.name || "Player") + " joined!", "ok");
+      }
+      publishHostState(true); return;
+    }
+    if (act.t === "CHAT") {
+      const tx = String(act.txt || "").trim().slice(0, 160);
+      if (tx) { addChat(act.who || "Player", tx, ""); publishHostState(false); }
       return;
     }
-    if (c.t === "PAUSE") {
+    if (act.t === "PAUSE") {
       if (R.paused) return;
-      const now = Date.now();
-      R.paused = {
-        byId: c.byId, byName: c.byName || "Player", at: now,
-        remLot: R.tEnd ? Math.max(1000, R.tEnd - now) : null,
-        remCd: R.cd ? Math.max(1000, R.cd.end - now) : null
-      };
+      const rem = currentTimerSec();
+      R.timerSec = Math.max(1, Math.ceil(rem));
+      R.timerRunning = false;
+      R.paused = { byId: act.byId, byName: act.byName || "Player", at: Date.now() };
       clearTimeout(botTo); stopSpeak();
-      addChat("System", "⏸ Auction Paused by " + R.paused.byName, "sys");
-      pubState(false); return;
+      addChat("System", "⏸️ Auction Paused by " + R.paused.byName, "sys");
+      publishHostState(false); return;
     }
-    if (c.t === "RESUME") {
+    if (act.t === "RESUME") {
       if (!R.paused) return;
-      const p = R.paused; R.paused = null;
-      if (p.remLot && aiOn() && !R.cd) R.tEnd = Date.now() + p.remLot;
-      if (p.remCd && R.cd) R.cd.end = Date.now() + p.remCd;
-      addChat("System", "▶ Auction Resumed by " + (c.byName || "Host"), "sys");
-      pubState(false); scheduleBot(); return;
+      R.paused = null;
+      R.timerRunning = !!(R.cd || aiOn());
+      localSyncAt = Date.now();
+      addChat("System", "▶️ Auction Resumed by " + (act.byName || "Host"), "sys");
+      publishHostState(false); scheduleBot(); return;
     }
-    if (c.t === "BID") { doBid(c.pid, c.step); return; }
-    if (c.t === "LEAVE") { doLeave(c.pid); return; }
-    if (c.t === "P11") {
+    if (act.t === "BID") { doBid(act.pid, act.step); return; }
+    if (act.t === "LEAVE_IT") { doLeave(act.pid); return; }
+    if (act.t === "SUBMIT_XI") {
       R.teams = R.teams.map(function (t) {
-        return t.id !== c.pid ? t : Object.assign({}, t, { p11: (c.ids || []).slice(0, 11), cap: c.cap || null, vcap: c.vcap || null, sub11: true });
+        return t.id !== act.pid ? t : Object.assign({}, t, { p11: (act.ids || []).slice(0, 11), cap: act.cap || null, vcap: act.vcap || null, sub11: true });
       });
       if (R.teams.every(function (t) { return t.sub11; })) finishAndRate();
-      else pubState(false);
+      else publishHostState(false);
     }
   }
 
@@ -1173,7 +1614,12 @@ document.addEventListener("DOMContentLoaded", function () {
     R.hist.push({ bid: R.bid, hid: R.highId, hname: R.highName });
     R.bid = amt; R.highId = b.id; R.highName = b.name;
     R.comm = "🔥 " + b.name + " bids " + fMoney(amt) + " for " + R.cur.name + "!";
-    sfxBid(); resetTimer(); checkAutoEnd(); pubState(false); scheduleBot();
+    addLog(b.name + " bid " + fMoney(amt) + " for " + R.cur.name);
+    sfxBid();
+    setHostTimer(12, aiOn());
+    checkAutoEnd();
+    publishHostState(false);
+    scheduleBot();
   }
 
   function doLeave(pid) {
@@ -1181,15 +1627,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const b = R.teams.find(function (x) { return x.id === pid; });
     if (!b || b.left || R.highId === pid) return;
     b.left = true;
-    addChat(b.isBot ? b.name : "System", b.isBot ? "Passing on " + R.cur.name + "." : b.name + " left / not interested in " + R.cur.name + ".", b.isBot ? "bot" : "sys");
-    checkAutoEnd(); pubState(false); scheduleBot();
+    addChat(b.isBot ? b.name : "System", b.isBot ? "Passing on " + R.cur.name + "." : b.name + " clicked Leave It on " + R.cur.name + ".", b.isBot ? "bot" : "sys");
+    checkAutoEnd();
+    publishHostState(false);
+    scheduleBot();
   }
 
   function checkAutoEnd() {
     if (!R || !R.cur || !aiOn()) return;
     const others = R.teams.filter(function (t) { return !t.left && t.id !== R.highId; });
-    if (R.highId && others.length === 0) { R.comm = "All others left! Selling to " + R.highName + "..."; R.tEnd = Date.now() + 1200; }
-    else if (!R.highId && R.teams.every(function (t) { return t.left; })) { R.comm = "Everyone passed! Marking UNSOLD..."; R.tEnd = Date.now() + 1000; }
+    if (R.highId && others.length === 0) {
+      R.comm = "All others left! Selling to " + R.highName + "...";
+      setHostTimer(1, true);
+    } else if (!R.highId && R.teams.every(function (t) { return t.left; })) {
+      R.comm = "Everyone left! Marking UNSOLD...";
+      setHostTimer(1, true);
+    }
   }
 
   function botCap(bot, pl, fmt, isUns) {
@@ -1244,9 +1697,11 @@ document.addEventListener("DOMContentLoaded", function () {
     sfxSold();
     speak("Sold to " + wname.replace("🤖 ", "") + " for " + moneySpoken(pri) + "!");
     addChat("Auctioneer", "🔨 SOLD! " + pl.name + " → " + wname + " for " + fMoney(pri) + " (Debited).", "sys");
-    R.bid = 0; R.highId = null; R.highName = null; R.hist = []; R.tEnd = null;
-    R.cd = { type: "SOLD", dur: 10, end: Date.now() + 10000, pl: pl, win: wname, pri: pri, rem: rem };
-    pubState(false);
+    addLog("SOLD: " + pl.name + " to " + wname + " (" + fMoney(pri) + ")");
+    R.bid = 0; R.highId = null; R.highName = null; R.hist = [];
+    R.cd = { type: "SOLD", dur: 10, pl: pl, win: wname, pri: pri, rem: rem };
+    setHostTimer(10, true);
+    publishHostState(false);
   }
 
   function markUnsold() {
@@ -1256,9 +1711,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (R.phase === "auction") R.unsold.push(pl);
     sfxUnsold(); speak("Unsold!");
     addChat("Auctioneer", "❌ UNSOLD: " + pl.name + " (" + fMoney(pl.basePrice) + ").", "sys");
-    R.bid = 0; R.highId = null; R.highName = null; R.hist = []; R.tEnd = null;
-    R.cd = { type: "UNSOLD", dur: 3, end: Date.now() + 3000, pl: pl };
-    pubState(false);
+    addLog("UNSOLD: " + pl.name);
+    R.bid = 0; R.highId = null; R.highName = null; R.hist = [];
+    R.cd = { type: "UNSOLD", dur: 4, pl: pl };
+    setHostTimer(4, true);
+    publishHostState(false);
   }
 
   function autoSubmitBotsP11() {
@@ -1277,10 +1734,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function toPlaying11() {
-    R.phase = "p11"; R.cur = null; R.tEnd = null; R.cd = null; R.paused = null;
+    R.phase = "p11"; R.cur = null; R.cd = null; R.paused = null;
+    setHostTimer(0, false);
     autoSubmitBotsP11();
     addChat("System", "Auction complete! Pick your Best Playing 11.", "sys");
-    pubState(true);
+    publishHostState(true);
   }
 
   function advanceAfterCd() {
@@ -1290,13 +1748,19 @@ document.addEventListener("DOMContentLoaded", function () {
     if (R.phase === "auction") {
       R.cur = drawPlayer(R); R.lotNo += 1;
       R.comm = "Now on stage: " + R.cur.name + " (" + fMoney(R.cur.basePrice) + ")";
-      resetTimer(); pubState(false); announceLot(R.cur, false); scheduleBot();
+      setHostTimer(12, aiOn());
+      publishHostState(false);
+      announceLot(R.cur, false);
+      scheduleBot();
     } else if (R.phase === "unsold") {
       R.uIdx += 1;
       if (R.uIdx < R.unsold.length) {
         R.cur = R.unsold[R.uIdx];
-        R.comm = "Discounted Unsold Round: " + R.cur.name + "!";
-        resetTimer(); pubState(false); announceLot(R.cur, true); scheduleBot();
+        R.comm = "Discounted Unsold Mini-Auction: " + R.cur.name + "!";
+        setHostTimer(12, aiOn());
+        publishHostState(false);
+        announceLot(R.cur, true);
+        scheduleBot();
       } else toPlaying11();
     }
   }
@@ -1311,7 +1775,10 @@ document.addEventListener("DOMContentLoaded", function () {
       R.teams.forEach(function (t) { t.left = false; });
       R.comm = "🔄 Unsold Mini-Auction Started with 40–50% Reduced Base Prices!";
       addChat("Auctioneer", "Unsold Mini-Auction started (" + R.unsold.length + " discounted players).", "sys");
-      resetTimer(); pubState(true); announceLot(R.cur, true); scheduleBot();
+      setHostTimer(12, aiOn());
+      publishHostState(true);
+      announceLot(R.cur, true);
+      scheduleBot();
     } else toPlaying11();
   }
 
@@ -1362,9 +1829,9 @@ document.addEventListener("DOMContentLoaded", function () {
       lbData.unshift({ id: uid("M"), d: today(), ts: Date.now(), fmt: R.fmt, entries: entries });
       lbData = lbData.slice(0, 100);
       sSet(K_LB, lbData);
-      postTopic(DIR_T, { eid: uid("LB"), t: "lb", data: lbData });
+      meshPublish(LB_TOPIC, JSON.stringify(lbData.slice(0, 40)), true);
     }
-    pubState(true);
+    publishHostState(true);
   }
 
   function renderLb(elId, mode) {
@@ -1375,15 +1842,18 @@ document.addEventListener("DOMContentLoaded", function () {
     list.forEach(function (m) {
       (m.entries || []).forEach(function (e) {
         const k = String(e.name || "").toLowerCase();
-        if (!map.has(k)) map.set(k, { name: e.name, pts: 0, wins: 0, n: 0, best: 0 });
-        const r = map.get(k); r.pts += e.pts || 0; r.n += 1; if (e.win) r.wins += 1; r.best = Math.max(r.best, e.rat || 0);
+        if (!map.has(k)) map.set(k, { name: e.name, pts: 0, wins: 0, n: 0, ratSum: 0 });
+        const r = map.get(k); r.pts += e.pts || 0; r.n += 1; if (e.win) r.wins += 1; r.ratSum += (e.rat || 0);
       });
     });
     const rows = Array.from(map.values()).sort(function (a, b) { return b.pts - a.pts || b.wins - a.wins; });
     if (!rows.length) { el.innerHTML = '<div style="text-align:center;padding:12px;color:var(--mut);font-size:.82rem;">No completed auctions yet.</div>'; return; }
-    let h = '<div style="padding:8px 10px;border-radius:9px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:#fef08a;font-size:.82rem;font-weight:800;margin-bottom:8px;">🏆 ' + (mode === "daily" ? "Today's Leader: " : "7-Day Leader: ") + esc(rows[0].name) + ' (' + rows[0].pts + ' pts)</div>';
-    h += '<div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Wins</th><th>Played</th><th>Best XI</th></tr></thead><tbody>';
-    rows.forEach(function (r, i) { h += '<tr><td>#' + (i + 1) + '</td><td><strong>' + esc(r.name) + '</strong></td><td style="color:#4ade80;font-weight:800;">' + r.pts + '</td><td>' + r.wins + '</td><td>' + r.n + '</td><td>' + r.best.toFixed(1) + '/10</td></tr>'; });
+    let h = '<div style="padding:8px 10px;border-radius:9px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:#fef08a;font-size:.82rem;font-weight:800;margin-bottom:8px;">🏆 ' + (mode === "daily" ? "Today's Leader: " : "7-Day Weekly Leader: ") + esc(rows[0].name) + ' (' + rows[0].pts + ' pts)</div>';
+    h += '<div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Player</th><th>Wins</th><th>Played</th><th>Avg Rating</th><th>Points</th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      const avg = r.n ? (r.ratSum / r.n).toFixed(1) : "0.0";
+      h += '<tr><td>#' + (i + 1) + '</td><td><strong>' + esc(r.name) + '</strong></td><td>' + r.wins + '</td><td>' + r.n + '</td><td>' + avg + '/10</td><td style="color:#4ade80;font-weight:800;">' + r.pts + '</td></tr>';
+    });
     el.innerHTML = h + '</tbody></table></div>';
   }
   function renderLbs() {
@@ -1412,66 +1882,70 @@ document.addEventListener("DOMContentLoaded", function () {
       hostName: host, hostPin: pin, hostBid: myBid, fmt: cFmt, mode: cMode, aiAssist: false,
       bud: budL, phase: "lobby", step: "auto", teams: teams, deck: buildDeck(), usedIds: [],
       cur: null, lotNo: 0, bid: 0, highId: null, highName: null, hist: [], unsold: [], uIdx: 0,
-      tEnd: null, cd: null, paused: null, comm: "", chat: [{ w: "System", t: "Room " + code + " created!", k: "sys" }],
-      verdict: "", pts: [], ver: 1, ts: Date.now()
+      timerSec: 0, timerRunning: false, cd: null, paused: null, comm: "",
+      chat: [{ w: "System", t: "Room " + code + " created!", k: "sys" }], logs: [],
+      verdict: "", pts: [], lastAids: [], rev: 1, ts: Date.now()
     };
     roomCode = code; myRole = "host"; myPid = hPlays ? hPid : null;
     myP11 = { ids: new Set(), cap: null, vcap: null };
+    localSyncAt = Date.now();
 
     const own = sGet(K_OWN, {}); own[code] = { pin: pin, host: host }; sSet(K_OWN, own);
     sSet(K_SES, { code: code, role: "host", pid: myPid, name: host });
-    sSet("cricpro_v7_rm_" + code, R); roomsMap.set(code, R);
 
-    renderAll();
+    meshSubscribe(roomActTopic(code));
+    publishHostState(true);
     toast("Room " + code + " created! PIN: " + pin, "ok");
-    subTopic(roomTopic(code)); pubState(true); startHb();
   }
 
   function enterHost(code) {
     const c = String(code || "").toUpperCase();
-    const loc = sGet("cricpro_v7_rm_" + c, null) || roomsMap.get(c) || null;
+    const loc = sGet("cricpro_rm_v7_" + c, null);
     roomCode = c; myRole = "host"; R = loc;
+    localSyncAt = Date.now();
     if (loc) {
       const hp = loc.teams.find(function (t) { return !t.isBot && (t.id === "H_" + loc.hostBid || t.name.toLowerCase() === loc.hostName.toLowerCase()); });
       myPid = loc.mode === "fair_ai" && hp ? hp.id : null;
       sSet(K_SES, { code: c, role: "host", pid: myPid, name: loc.hostName });
     }
     $("enterMod").classList.add("hidden");
-    if (R) { renderAll(); toast("Rejoined " + c + " as Host!", "ok"); } else showV("vLobby");
-    subTopic(roomTopic(c)); startHb();
-    if (R) pubState(true); else pollTopic(roomTopic(c));
+    meshSubscribe(roomActTopic(c));
+    if (R) { publishHostState(true); toast("Rejoined " + c + " as Host!", "ok"); }
+    else { showV("vLobby"); toast("Restoring host room " + c + "...", "wrn"); }
   }
 
   function enterPlayer(code, pid, name, isRejoin) {
     const c = String(code || "").toUpperCase();
+    if (roomCode && roomCode !== c) meshUnsubscribe(roomStateTopic(roomCode));
     roomCode = c; myRole = "player"; myPid = pid;
-    R = roomsMap.get(c) || sGet("cricpro_v7_rm_" + c, null) || null;
+    R = (previewRoomCode === c && previewState) ? previewState : null;
+    localSyncAt = Date.now();
     myP11 = { ids: new Set(), cap: null, vcap: null };
     sSet(K_SES, { code: c, role: "player", pid: pid, name: name });
     $("enterMod").classList.add("hidden");
+
+    meshSubscribe(roomStateTopic(c));
     if (R) renderAll();
     else {
-      showV("vLobby"); $("lTitle").textContent = "Room " + c; $("lCode").textContent = c;
-      $("lInvUrl").textContent = invUrl(c); $("lWait").classList.remove("hidden");
+      showV("vLobby");
+      $("lTitle").textContent = "Connecting to Room " + c + "...";
+      $("lCode").textContent = c;
+      $("lInvUrl").textContent = invUrl(c);
+      $("lWait").classList.remove("hidden");
     }
-    subTopic(roomTopic(c));
-    sendCmd(c, { t: isRejoin ? "PING" : "JOIN", pid: pid, name: name });
+    sendAction(c, isRejoin ? { t: "REQ_STATE" } : { t: "JOIN", pid: pid, name: name });
   }
 
   function goHome() {
-    clearTimeout(botTo); clearInterval(hbInt);
-    if (roomCode) unsubTopic(roomTopic(roomCode));
+    clearTimeout(botTo);
+    pendingClientActs.forEach(function (e) { clearInterval(e.timer); });
+    pendingClientActs.clear();
+    if (roomCode) {
+      meshUnsubscribe(roomStateTopic(roomCode));
+      meshUnsubscribe(roomActTopic(roomCode));
+    }
     roomCode = null; myRole = null; R = null;
     updatePauseBar(); showV("vHome"); renderHome();
-  }
-
-  function startHb() {
-    clearInterval(hbInt);
-    hbInt = setInterval(function () {
-      if (myRole === "host" && R && roomCode && R.phase !== "res") {
-        R.ts = Date.now(); postTopic(DIR_T, { eid: uid("HB"), t: "st", st: R });
-      }
-    }, 12000);
   }
 
   // =========================================================================
@@ -1488,10 +1962,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const inAuc = R && (R.phase === "auction" || R.phase === "unsold");
     if (!inAuc || !R.paused) { bar.classList.add("hidden"); document.body.classList.remove("paused"); return; }
     bar.classList.remove("hidden"); document.body.classList.add("paused");
-    $("pauseWhoTxt").textContent = "Auction Paused by " + R.paused.byName;
+    $("pauseWhoTxt").textContent = "⏸️ Auction Paused by " + R.paused.byName;
     const s = Math.max(0, Math.floor((Date.now() - R.paused.at) / 1000));
     $("pauseTimerTxt").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-    $("resumeBtn").disabled = false;
   }
 
   function renderAll() {
@@ -1502,6 +1975,24 @@ document.addEventListener("DOMContentLoaded", function () {
     else if (R.phase === "auction" || R.phase === "unsold") { showV("vAuc"); renderAuction(); }
     else if (R.phase === "p11") { showV("vP11"); renderP11(); }
     else if (R.phase === "res") { showV("vRes"); renderRes(); }
+  }
+
+  function renderJoinPreview() {
+    const box = $("jPreview");
+    if (!previewState || !previewRoomCode) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    $("jPrevTitle").textContent = previewState.title + " (" + previewState.fmt + ")";
+    $("jPrevSub").textContent = "Host: " + previewState.hostName + " • Purse: " + fMoney(previewState.bud) + " • Phase: " + previewState.phase;
+    const humans = (previewState.teams || []).filter(function (t) { return !t.isBot; });
+    $("jPrevPlayersWrap").classList.toggle("hidden", !humans.length);
+    const wrap = $("jPrevPlayers"); wrap.innerHTML = "";
+    humans.forEach(function (t) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip-btn";
+      b.textContent = "▶ " + t.name + " (" + fMoney(t.rem) + ")";
+      b.addEventListener("click", function () { enterPlayer(previewRoomCode, t.id, t.name, true); });
+      wrap.appendChild(b);
+    });
   }
 
   function renderHome() {
@@ -1515,23 +2006,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const own = sGet(K_OWN, {});
     Object.keys(own).forEach(function (c) {
-      if (!roomsMap.has(c)) { const st = sGet("cricpro_v7_rm_" + c, null); if (st) roomsMap.set(c, st); }
+      if (!roomsMap.has(c)) {
+        const st = sGet("cricpro_rm_v7_" + c, null);
+        if (st && (Date.now() - (st.ts || 0)) < 3 * 3600 * 1000) roomsMap.set(c, buildSummary(st));
+      }
     });
-    const list = Array.from(roomsMap.values()).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    const list = Array.from(roomsMap.values())
+      .filter(function (r) { return (Date.now() - (r.ts || 0)) < 3 * 3600 * 1000; })
+      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
     $("roomCnt").textContent = list.length + " Active";
     const g = $("roomsGrid"); g.innerHTML = "";
     $("roomsEmpty").classList.toggle("hidden", list.length > 0);
+
     list.forEach(function (r) {
       const isMine = !!own[r.code] || r.hostBid === myBid;
       const d = document.createElement("div"); d.className = "room-c";
-      const ch = (r.teams || []).map(function (t) { return '<span class="chip">' + esc(t.name) + '</span>'; }).join("");
+      const ch = (r.players || []).map(function (n) { return '<span class="chip">' + esc(n) + '</span>'; }).join("");
       d.innerHTML = '<div><div style="display:flex;justify-content:space-between;gap:6px;"><div><strong>' + esc(r.title) + '</strong><div style="font-size:.74rem;color:var(--mut);">Host: ' + esc(r.hostName) + ' • ' + fMoney(r.bud) + '</div></div><span class="code-b">' + esc(r.code) + '</span></div>' +
         '<div style="display:flex;gap:5px;margin:7px 0;"><span class="tag t-gold">' + esc(r.fmt) + '</span><span class="tag t-cyn">' + esc(r.phase) + '</span></div>' +
         '<div class="chips">' + (ch || '<span style="font-size:.73rem;color:var(--mut);">No players yet</span>') + '</div></div>';
       const row = document.createElement("div"); row.style.cssText = "display:flex;gap:6px;";
-      const b1 = document.createElement("button"); b1.className = "btn-grn btn-sm"; b1.style.flex = "1"; b1.textContent = "Play / Rejoin";
+      const b1 = document.createElement("button"); b1.className = "btn-grn btn-sm"; b1.style.flex = "1"; b1.textContent = "Play / Join";
       b1.addEventListener("click", function () { openModal(r.code, "p"); });
-      const b2 = document.createElement("button"); b2.className = isMine ? "btn-gold btn-sm" : "btn-slt btn-sm"; b2.textContent = "Rejoin as Host";
+      const b2 = document.createElement("button"); b2.className = isMine ? "btn-gold btn-sm" : "btn-slt btn-sm"; b2.textContent = "Host Rejoin";
       b2.addEventListener("click", function () { isMine ? enterHost(r.code) : openModal(r.code, "h"); });
       row.appendChild(b1); row.appendChild(b2); d.appendChild(row); g.appendChild(d);
     });
@@ -1566,7 +2063,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("aPhase").textContent = isUns ? "UNSOLD MINI-AUCTION" : "LIVE AUCTION";
     $("aPhase").className = "tag " + (isUns ? "t-amb" : "t-grn");
     $("aFmt").textContent = fmt; $("aCode").textContent = R.code;
-    $("pauseBtn").textContent = paused ? "▶ Resume" : "⏸ Pause";
+    $("pauseBtn").textContent = paused ? "▶️ Resume" : "⏸️ Pause";
     $("pauseBtn").className = paused ? "btn-grn btn-sm" : "btn-amb btn-sm";
 
     const cd = R.cd, pl = R.cur;
@@ -1590,20 +2087,23 @@ document.addEventListener("DOMContentLoaded", function () {
         $("sLot").textContent = isUns ? "Unsold " + (R.uIdx + 1) + " / " + R.unsold.length : "Player #" + R.lotNo;
         $("sEra").textContent = pl.era;
         if (isUns && pl.origBase > pl.basePrice) {
-          $("sBase").innerHTML = '<span class="strike">' + fMoney(pl.origBase) + '</span>' + fMoney(pl.basePrice) + ' (OFF!)';
+          $("sBase").innerHTML = '<span class="strike">' + fMoney(pl.origBase) + '</span>' + fMoney(pl.basePrice) + ' (40–50% OFF!)';
         } else $("sBase").textContent = "Base: " + fMoney(pl.basePrice);
         $("sAva").innerHTML = avatarSVG(pl);
         $("sFlag").textContent = pl.flag + " " + pl.country + (pl.os ? " (OS)" : "");
         $("sRole").textContent = pl.role; $("sName").textContent = pl.name;
         const st = pl.fmt[fmt] || pl.fmt.T20;
-        $("sFmtLbl").textContent = fmt + " Impact"; $("sRat").textContent = st.rat;
-        $("sRuns").textContent = st.runs; $("sSr").textContent = st.sr; $("sWkts").textContent = st.wkts;
+        $("sFmtLbl").textContent = fmt + " Impact"; $("sRat").textContent = st.rat + "/100";
+        $("sRuns").textContent = st.runs;
+        $("sSrLbl").textContent = pl.rCode === "BOWL" ? "Economy" : "Strike Rate";
+        $("sSr").textContent = st.sr;
+        $("sWkts").textContent = st.wkts;
         const others = ["T20", "ODI", "TEST"].filter(function (f) { return f !== fmt; });
         $("sMiniFmt").innerHTML = others.map(function (f) {
-          return '<span class="chip">' + f + ': ' + pl.fmt[f].runs + ' R • ' + pl.fmt[f].wkts + ' W (SR ' + pl.fmt[f].sr + ')</span>';
+          return '<span class="chip">' + f + ': ' + pl.fmt[f].runs + ' R • ' + pl.fmt[f].wkts + ' W</span>';
         }).join("");
       }
-      $("sComm").textContent = paused ? "⏸ Auction Paused by " + R.paused.byName : (R.comm || "Place your bids!");
+      $("sComm").textContent = paused ? "⏸️ Auction Paused by " + R.paused.byName : (R.comm || "Place your bids!");
       updateLotBar();
       $("sBid").textContent = R.highId ? fMoney(R.bid) : "No Bids Yet";
       $("sLead").textContent = R.highId ? "Highest Bidder: " + R.highName : (pl ? "Opening bid: " + fMoney(pl.basePrice) : "");
@@ -1619,7 +2119,7 @@ document.addEventListener("DOMContentLoaded", function () {
         $("selfCtrl").classList.remove("hidden");
         const lead = R.highId === me.id, aff = me.rem >= nb;
         $("bidBtn").disabled = paused || lead || !aff || me.left;
-        $("bidBtn").textContent = paused ? "⏸ PAUSED" : me.left ? "YOU LEFT THIS LOT" : lead ? "HIGHEST BIDDER ✓" : aff ? "BID " + fMoney(nb) : "LOW PURSE";
+        $("bidBtn").textContent = paused ? "⏸️ PAUSED" : me.left ? "YOU LEFT THIS LOT" : lead ? "HIGHEST BIDDER ✓" : aff ? "BID " + fMoney(nb) : "LOW PURSE";
         $("leaveLotBtn").disabled = paused || lead || me.left;
         $("selfInfo").textContent = "Balance: " + fMoney(me.rem) + " • Squad: " + me.sq.length;
       } else $("selfCtrl").classList.add("hidden");
@@ -1656,18 +2156,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateCdBar() {
     if (!R || !R.cd) return;
-    const rem = R.paused && R.paused.remCd != null ? R.paused.remCd : Math.max(0, R.cd.end - Date.now());
-    $("cdTimerTxt").textContent = R.paused ? "⏸ PAUSED" : "Next player in " + Math.ceil(rem / 1000) + "s...";
-    $("cdBar").style.width = Math.min(100, (rem / (R.cd.dur * 1000)) * 100) + "%";
+    const rem = currentTimerSec();
+    $("cdTimerTxt").textContent = R.paused ? "⏸️ PAUSED" : "Next player in " + Math.ceil(rem) + "s...";
+    $("cdBar").style.width = Math.min(100, (rem / R.cd.dur) * 100) + "%";
   }
 
   function updateLotBar() {
-    if (!R || !aiOn() || (!R.tEnd && !(R.paused && R.paused.remLot))) { $("tWrap").classList.add("hidden"); return; }
+    if (!R || !aiOn() || (!R.timerRunning && !R.paused)) { $("tWrap").classList.add("hidden"); return; }
     $("tWrap").classList.remove("hidden");
-    const rem = R.paused && R.paused.remLot != null ? R.paused.remLot : Math.max(0, R.tEnd - Date.now());
-    const s = Math.ceil(rem / 1000);
-    $("tSec").textContent = R.paused ? "⏸ " + s + "s" : s + "s";
-    $("tFill").style.width = Math.min(100, (rem / 12000) * 100) + "%";
+    const rem = currentTimerSec();
+    const s = Math.ceil(rem);
+    $("tSec").textContent = R.paused ? "⏸️ " + s + "s" : s + "s";
+    $("tFill").style.width = Math.min(100, (rem / 12) * 100) + "%";
     if (!R.paused && s <= 3 && s > 0 && s !== lastTickS) { lastTickS = s; sfxTick(); }
   }
 
@@ -1739,34 +2239,52 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 11. MODAL & EVENT BINDINGS
+  // 11. MODALS & EVENT BINDINGS
   // =========================================================================
-  function openModal(code, tab) {
-    mCode = String(code || "").toUpperCase();
-    pollTopic(roomTopic(mCode));
-    const r = roomsMap.get(mCode), own = sGet(K_OWN, {})[mCode], isMine = !!own || (r && r.hostBid === myBid);
-    $("mTitle").textContent = r ? r.title : "Room " + mCode;
-    $("mSub").textContent = r ? "Code: " + mCode + " • " + r.fmt + " • Purse: " + fMoney(r.bud) : "Code: " + mCode;
-    const hum = r ? r.teams.filter(function (t) { return !t.isBot; }) : [];
+  function renderEnterModalBody(code, fullSt) {
+    const sum = roomsMap.get(code), own = sGet(K_OWN, {})[code];
+    const isMine = !!own || (sum && sum.hostBid === myBid) || (fullSt && fullSt.hostBid === myBid);
+    $("mTitle").textContent = fullSt ? fullSt.title : sum ? sum.title : "Room " + code;
+    $("mSub").textContent = fullSt
+      ? "Code: " + code + " • " + fullSt.fmt + " • Purse: " + fMoney(fullSt.bud)
+      : sum ? "Code: " + code + " • " + sum.fmt + " • Purse: " + fMoney(sum.bud) : "Code: " + code;
+
+    const hum = fullSt ? fullSt.teams.filter(function (t) { return !t.isBot; }) : [];
     $("mExWrap").classList.toggle("hidden", !hum.length);
     $("mExList").innerHTML = "";
     hum.forEach(function (t) {
       const row = document.createElement("div"); row.className = "row-item";
       row.innerHTML = '<div><strong>' + esc(t.name) + '</strong><div style="font-size:.72rem;color:var(--mut);">' + fMoney(t.rem) + ' • ' + t.sq.length + ' Pl</div></div>';
       const b = document.createElement("button"); b.className = "btn-gold btn-sm"; b.textContent = "Rejoin";
-      b.addEventListener("click", function () { enterPlayer(mCode, t.id, t.name, true); });
+      b.addEventListener("click", function () { enterPlayer(code, t.id, t.name, true); });
       row.appendChild(b); $("mExList").appendChild(row);
     });
     $("mHostQuick").classList.toggle("hidden", !isMine);
+  }
+
+  function openModal(code, tab) {
+    mCode = String(code || "").toUpperCase();
+    previewRoomCode = mCode;
+    meshSubscribe(roomStateTopic(mCode));
+    renderEnterModalBody(mCode, previewState && previewState.code === mCode ? previewState : null);
     const isH = tab === "h";
     $("mTabP").classList.toggle("active", !isH); $("mTabH").classList.toggle("active", isH);
     $("mPaneP").classList.toggle("hidden", isH); $("mPaneH").classList.toggle("hidden", !isH);
     $("enterMod").classList.remove("hidden");
   }
 
-  on("voiceBtn", "click", function () { voiceOn = !voiceOn; $("voiceBtn").textContent = voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF"; if (!voiceOn) stopSpeak(); else sfxBid(); });
-  on("syncBtn", "click", function () { pollTopic(DIR_T); if (roomCode) pollTopic(roomTopic(roomCode)); toast("Sync refreshed!", "ok"); });
-  on("refreshBtn", "click", function () { pollTopic(DIR_T); renderHome(); });
+  on("voiceBtn", "click", function () {
+    voiceOn = !voiceOn;
+    $("voiceBtn").textContent = voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+    if (!voiceOn) stopSpeak(); else sfxBid();
+  });
+  on("connPill", "click", function () { $("srvMod").classList.remove("hidden"); updateConnUI(); });
+  on("srvClose", "click", function () { $("srvMod").classList.add("hidden"); });
+  on("srvReconn", "click", function () {
+    BROKERS.forEach(function (b) { connectBroker(b, true); });
+    toast("Reconnecting to all 4 servers...", "ok");
+  });
+  on("refreshBtn", "click", renderHome);
   on("homeBtn", "click", goHome);
   on("hdrInvBtn", "click", function () { if (roomCode) copyStr(invUrl(roomCode), "Invite link copied!"); });
 
@@ -1785,7 +2303,15 @@ document.addEventListener("DOMContentLoaded", function () {
   on("mFairBtn", "click", function () { cMode = "fair_ai"; $("mFairBtn").classList.add("active"); $("mDedBtn").classList.remove("active"); });
   on("mDedBtn", "click", function () { cMode = "dedicated"; $("mDedBtn").classList.add("active"); $("mFairBtn").classList.remove("active"); });
   on("createBtn", "click", createRoom);
-  on("rstSeenBtn", "click", function () { sSet(K_SEEN, []); $("seenCnt").textContent = "0"; toast("Player history cleared!", "ok"); });
+  on("rstSeenBtn", "click", function () { sSet(K_SEEN, []); $("seenCnt").textContent = "0"; toast("Seen player history cleared!", "ok"); });
+
+  on("jCode", "input", function () {
+    const c = $("jCode").value.trim().toUpperCase();
+    if (c.length === 5 && c !== previewRoomCode) {
+      previewRoomCode = c; previewState = null;
+      meshSubscribe(roomStateTopic(c));
+    }
+  });
 
   on("joinBtn", "click", function () {
     $("jErr").classList.add("hidden");
@@ -1803,8 +2329,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   on("lCopyC", "click", function () { if (roomCode) copyStr(roomCode, "Copied! Code: " + roomCode); });
   on("aCopyC", "click", function () { if (roomCode) copyStr(roomCode, "Copied! Code: " + roomCode); });
-  on("lCopyL", "click", function () { if (roomCode) copyStr(invUrl(roomCode), "Copied! Invite link ready to share."); });
-  on("aCopyL", "click", function () { if (roomCode) copyStr(invUrl(roomCode), "Copied! Invite link ready to share."); });
+  on("lCopyL", "click", function () { if (roomCode) copyStr(invUrl(roomCode), "Invite link copied!"); });
+  on("aCopyL", "click", function () { if (roomCode) copyStr(invUrl(roomCode), "Invite link copied!"); });
+  on("lShare", "click", function () { if (roomCode) shareInvite(roomCode); });
+  on("aShare", "click", function () { if (roomCode) shareInvite(roomCode); });
 
   on("lAddBot", "click", function () {
     if (myRole !== "host" || !R) return;
@@ -1812,11 +2340,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const nxt = BOTS.find(function (b) { return !used.has(b.k); });
     if (!nxt || R.teams.length >= 12) return;
     R.teams.push(makeTeam("BOT_" + nxt.k, nxt.n, R.bud, true, nxt));
-    pubState(true);
+    publishHostState(true);
   });
   on("lRemBot", "click", function () {
     if (myRole !== "host" || !R) return;
-    for (let i = R.teams.length - 1; i >= 0; i--) { if (R.teams[i].isBot) { R.teams.splice(i, 1); pubState(true); return; } }
+    for (let i = R.teams.length - 1; i >= 0; i--) { if (R.teams[i].isBot) { R.teams.splice(i, 1); publishHostState(true); return; } }
   });
 
   on("startBtn", "click", function () {
@@ -1826,53 +2354,61 @@ document.addEventListener("DOMContentLoaded", function () {
     R.teams.forEach(function (t) { t.left = false; });
     R.comm = "🏏 " + R.fmt + " Auction Started! First player: " + R.cur.name;
     addChat("Auctioneer", R.fmt + " Auction Live! Common Purse: " + fMoney(R.bud), "sys");
-    resetTimer(); pubState(true); announceLot(R.cur, false); scheduleBot();
+    setHostTimer(12, aiOn());
+    publishHostState(true);
+    announceLot(R.cur, false);
+    scheduleBot();
   });
 
   on("pauseBtn", "click", function () {
     if (!R || !roomCode) return;
     const act = myActor();
-    if (R.paused) sendCmd(roomCode, { t: "RESUME", byId: act.id, byName: act.name });
-    else sendCmd(roomCode, { t: "PAUSE", byId: act.id, byName: act.name });
+    if (R.paused) sendAction(roomCode, { t: "RESUME", byId: act.id, byName: act.name });
+    else sendAction(roomCode, { t: "PAUSE", byId: act.id, byName: act.name });
   });
   on("resumeBtn", "click", function () {
     if (!R || !roomCode || !R.paused) return;
     const act = myActor();
-    sendCmd(roomCode, { t: "RESUME", byId: act.id, byName: act.name });
+    sendAction(roomCode, { t: "RESUME", byId: act.id, byName: act.name });
   });
 
-  on("bidBtn", "click", function () { if (roomCode && myPid && R && !R.paused) sendCmd(roomCode, { t: "BID", pid: myPid, step: myRole === "host" ? R.step : localStep }); });
-  on("leaveLotBtn", "click", function () { if (roomCode && myPid && R && !R.paused) sendCmd(roomCode, { t: "LEAVE", pid: myPid }); });
+  on("bidBtn", "click", function () { if (roomCode && myPid && R && !R.paused) sendAction(roomCode, { t: "BID", pid: myPid, step: myRole === "host" ? R.step : localStep }); });
+  on("leaveLotBtn", "click", function () { if (roomCode && myPid && R && !R.paused) sendAction(roomCode, { t: "LEAVE_IT", pid: myPid }); });
   on("soldBtn", "click", markSold);
   on("unsoldBtn", "click", markUnsold);
   on("undoBtn", "click", function () {
     if (myRole !== "host" || !R || R.paused || !R.hist.length) return;
-    const pr = R.hist.pop(); R.bid = pr.bid; R.highId = pr.hid; R.highName = pr.hname; pubState(false);
+    const pr = R.hist.pop(); R.bid = pr.bid; R.highId = pr.hid; R.highName = pr.hname; publishHostState(false);
   });
   on("endBtn", "click", endAuction);
   on("skipCdBtn", "click", advanceAfterCd);
-  on("aiTogBtn", "click", function () { if (myRole !== "host" || !R) return; R.aiAssist = !R.aiAssist; resetTimer(); pubState(false); });
+  on("aiTogBtn", "click", function () {
+    if (myRole !== "host" || !R) return;
+    R.aiAssist = !R.aiAssist;
+    setHostTimer(12, aiOn());
+    publishHostState(false);
+  });
 
   document.querySelectorAll(".stp-b").forEach(function (b) {
     b.addEventListener("click", function () {
       localStep = b.dataset.s;
-      if (myRole === "host" && R) { R.step = b.dataset.s; pubState(false); } else renderAuction();
+      if (myRole === "host" && R) { R.step = b.dataset.s; publishHostState(false); } else renderAuction();
     });
   });
 
   function sendChat(txt) {
     if (!roomCode || !txt.trim()) return;
-    sendCmd(roomCode, { t: "CHAT", who: myActor().name, txt: txt.trim() });
+    sendAction(roomCode, { t: "CHAT", who: myActor().name, txt: txt.trim() });
   }
   on("chatSend", "click", function () { sendChat($("chatInp").value); $("chatInp").value = ""; });
   on("chatInp", "keydown", function (e) { if (e.key === "Enter") { sendChat($("chatInp").value); $("chatInp").value = ""; } });
   document.querySelectorAll(".q-btn").forEach(function (b) {
     b.addEventListener("click", function () {
       const q = b.dataset.q;
-      if (q === "want") sendChat("I want this player!");
-      else if (q === "leave") { sendChat("Leave it"); if (roomCode && myPid && R && !R.paused) sendCmd(roomCode, { t: "LEAVE", pid: myPid }); }
-      else if (q === "cap") sendChat("Max ₹10 Cr");
-      else if (q === "steal") sendChat("Great steal!");
+      if (q === "want") sendChat("Ee player naaku kavali! 🔥");
+      else if (q === "leave") { sendChat("Naaku vaddu — Leave it"); if (roomCode && myPid && R && !R.paused) sendAction(roomCode, { t: "LEAVE_IT", pid: myPid }); }
+      else if (q === "cap") sendChat("Max ₹10 Cr varake");
+      else if (q === "steal") sendChat("Steal buy! 👏");
     });
   });
 
@@ -1887,28 +2423,29 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   on("lockP11Btn", "click", function () {
     if (!roomCode || !myPid) return;
-    sendCmd(roomCode, { t: "P11", pid: myPid, ids: Array.from(myP11.ids), cap: myP11.cap, vcap: myP11.vcap });
+    sendAction(roomCode, { t: "SUBMIT_XI", pid: myPid, ids: Array.from(myP11.ids), cap: myP11.cap, vcap: myP11.vcap });
     toast("Playing 11 locked!", "ok");
   });
   on("revealBtn", "click", finishAndRate);
   on("newAucBtn", "click", function () {
     if (myRole !== "host" || !R) return;
     R.phase = "lobby"; R.cur = null; R.lotNo = 0; R.bid = 0; R.highId = null; R.highName = null; R.hist = []; R.unsold = []; R.uIdx = 0; R.cd = null; R.paused = null;
+    setHostTimer(0, false);
     R.teams.forEach(function (t) { t.rem = R.bud; t.spent = 0; t.sq = []; t.p11 = []; t.cap = null; t.vcap = null; t.sub11 = false; t.left = false; });
     myP11 = { ids: new Set(), cap: null, vcap: null };
-    pubState(true); toast("Fresh auction lobby ready!", "ok");
+    publishHostState(true); toast("Fresh auction lobby ready!", "ok");
   });
 
-  // Delete & Enter modals
   on("lDelBtn", "click", function () { $("delMod").classList.remove("hidden"); });
   on("rDelBtn", "click", function () { $("delMod").classList.remove("hidden"); });
   on("delCancel", "click", function () { $("delMod").classList.add("hidden"); });
   on("delOk", "click", function () {
     if (myRole !== "host" || !roomCode) return;
     const c = roomCode;
-    postTopic(DIR_T, { eid: uid("D"), t: "del", code: c });
-    postTopic(roomTopic(c), { eid: uid("D2"), t: "del", code: c });
-    roomsMap.delete(c); sRem("cricpro_v7_rm_" + c);
+    // Clear retained messages on all brokers
+    meshPublish(roomSummaryTopic(c), "", true);
+    meshPublish(roomStateTopic(c), "", true);
+    roomsMap.delete(c); sRem("cricpro_rm_v7_" + c);
     const own = sGet(K_OWN, {}); delete own[c]; sSet(K_OWN, own);
     $("delMod").classList.add("hidden"); toast("Room deleted.", "wrn"); goHome();
   });
@@ -1919,9 +2456,10 @@ document.addEventListener("DOMContentLoaded", function () {
   on("mNewBtn", "click", function () { const n = $("mNewName").value.trim(); if (!n) { toast("Enter name.", "err"); return; } enterPlayer(mCode, uid("P"), n, false); });
   on("mHostQuick", "click", function () { if (mCode) enterHost(mCode); });
   on("mHostGo", "click", function () {
-    const v = $("mHostPin").value.trim(), r = roomsMap.get(mCode);
+    const v = $("mHostPin").value.trim();
+    const full = previewState && previewState.code === mCode ? previewState : sGet("cricpro_rm_v7_" + mCode, null);
     if (!v) { toast("Enter Host Name or PIN.", "err"); return; }
-    if (r && v !== String(r.hostPin) && v.toLowerCase() !== String(r.hostName).toLowerCase()) { toast("PIN / Name mismatch!", "err"); return; }
+    if (full && v !== String(full.hostPin) && v.toLowerCase() !== String(full.hostName).toLowerCase()) { toast("PIN / Name mismatch!", "err"); return; }
     enterHost(mCode);
   });
 
@@ -1930,45 +2468,48 @@ document.addEventListener("DOMContentLoaded", function () {
   on("rLbDay", "click", function () { rLbMode = "daily"; $("rLbDay").classList.add("active"); $("rLbWk").classList.remove("active"); renderLbs(); });
   on("rLbWk", "click", function () { rLbMode = "weekly"; $("rLbWk").classList.add("active"); $("rLbDay").classList.remove("active"); renderLbs(); });
 
-  // Timer loop
+  // =========================================================================
+  // 12. SMOOTH LOCAL TIMER LOOP & STORAGE BRIDGE
+  // =========================================================================
   setInterval(function () {
     if (!R || (R.phase !== "auction" && R.phase !== "unsold")) { updatePauseBar(); return; }
     if (R.paused) { updatePauseBar(); return; }
     if (R.cd) {
       updateCdBar();
-      if (myRole === "host" && Date.now() >= R.cd.end) advanceAfterCd();
+      if (myRole === "host" && currentTimerSec() <= 0) advanceAfterCd();
       return;
     }
     updateLotBar();
-    if (myRole === "host" && aiOn() && R.tEnd && Date.now() >= R.tEnd) {
-      R.tEnd = null;
+    if (myRole === "host" && aiOn() && R.timerRunning && currentTimerSec() <= 0) {
+      R.timerRunning = false;
       if (R.highId) markSold(); else markUnsold();
     }
   }, 250);
 
-  // 3-second polling fallback when SSE is not open
-  setInterval(function () {
-    const t = roomCode ? roomTopic(roomCode) : DIR_T;
-    if (!sseOpen.has(t)) pollTopic(t);
-  }, 3000);
-
-  // Storage listener for same-device tabs
   window.addEventListener("storage", function (e) {
-    if (e.key === "cricpro_v7_bus" && e.newValue) handleEnv(e.newValue);
+    if (e.key === "cricpro_mp_v7_bus" && e.newValue) {
+      try { const d = JSON.parse(e.newValue); if (d && d.topic) onMqttMessage(d.topic, d.payload); } catch (err) {}
+    }
   });
 
-  // 0ms Boot
+  // =========================================================================
+  // 13. 0ms BOOT & PARALLEL 4-BROKER MESH CONNECT
+  // =========================================================================
   $("cPin").value = genPin();
   renderHome();
   showV("vHome");
-  subTopic(DIR_T);
 
-  // Auto-prefill ?room=XXXXX and focus Player Name input
+  // Connect all 4 MQTT WSS brokers simultaneously in parallel
+  BROKERS.forEach(function (b) { connectBroker(b, true); });
+
+  // Auto-prefill ?room=CODE, subscribe in background to show room info & 1-tap rejoin chips
   try {
     const p = new URLSearchParams(window.location.search).get("room");
     if (p) {
       const c = p.trim().toUpperCase();
       $("jCode").value = c;
+      previewRoomCode = c;
+      meshSubscribe(roomStateTopic(c));
       $("joinCard").scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(function () { $("jName").focus(); }, 250);
     }
